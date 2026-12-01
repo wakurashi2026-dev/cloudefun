@@ -163,3 +163,6 @@ body.numa { background: var(--bg); color: var(--n-text); font-size: 16px; line-h
 .m-b + .m-b { margin-top: clamp(4px, .8vw, 10px); }
 .m-b .nw { display: inline-block; }
 @media (min-width: 860px) { .m-hero { display: block; } .m-hero-text { padding-bottom: clamp(18px, 2.6vw, 28px); } }
+/* キャッチ1行目は、どの幅でも1行で（スマホは画面の幅に合わせて文字を小さく） */
+.m-c1 { white-space: nowrap; }
+@media (max-width: 759px) { .m-c1 { font-size: min(26px, calc((100vw - 2 * var(--m-pad)) / 15.2)); } }
