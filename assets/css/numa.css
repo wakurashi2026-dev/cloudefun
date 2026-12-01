@@ -185,3 +185,14 @@ body.numa { background: var(--bg); color: var(--n-text); font-size: 16px; line-h
   .m-hq .nw { display: block; }
   .m-hq .m-hq-2 { padding-left: 2em; }
 }
+
+/* 入口：写真が先。写真の下に、キャッチ1行目（大）→ 2・3行目（中）→ 作り手（小）を中央に。
+   1行目と2行目の間は広めにあける。PCは写真を幅760pxにして、1画面目にキャッチがのぞくように */
+.m-hero { padding-top: clamp(20px, 3vw, 36px); }
+.m-hero-text { padding: 0; text-align: center; }
+.m-hero-below { padding-top: clamp(32px, 4.6vw, 52px); }
+.m-catch { margin: 0 0 clamp(28px, 4vw, 48px); }
+@media (min-width: 860px) {
+  .m-hero-text { padding-bottom: 0; }
+  .m-hero-photo { max-width: 760px; margin: 0 auto; }
+}
