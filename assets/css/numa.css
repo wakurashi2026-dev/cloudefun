@@ -277,3 +277,24 @@ body.numa { background: var(--bg); color: var(--n-text); font-size: 16px; line-h
 @media (max-width: 1119px) { .st-sub { display: none; } }
 .st-idx-t { white-space: nowrap; }
 .st-idx button[aria-current="true"] .st-line { background: rgba(138, 85, 54, .25); }
+
+/* ============ 2026-12：入口を「写真＋帯」に（taste-skill の place 型）。ちょうど1画面、写真は端から端まで ============ */
+.m-top { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - var(--m-head-h)); min-height: 560px; }
+.m-top-pic { margin: 0; min-height: 0; overflow: hidden; }
+/* PC：帽子の上から、カウンターの縁（だしポットの足もと）まで入るように */
+.m-top-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+.m-top-band { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 4vw, 56px); align-items: end; width: 100%; max-width: 1200px; margin: 0 auto; padding: 26px var(--m-pad) 28px; box-sizing: border-box; }
+.m-top-c1 { margin: 0; font: 500 clamp(30px, 3.1vw, 44px)/1.35 var(--head); letter-spacing: 0.08em; color: var(--head-ink); white-space: nowrap; }
+.m-top-b { margin: 0; font: 500 clamp(15px, 1.25vw, 18px)/1.9 var(--head); letter-spacing: 0.1em; color: var(--ink); }
+.m-top-l { display: block; }
+.m-top-l .nw { display: inline-block; }
+.m-top-r .m-makers { margin-top: 6px; }
+@media (max-width: 759px) {
+  /* スマホ：左端のだしポットから野﨑さんまで入るよう、写真は 3:4 で左寄りに切る。帯は写真の下に */
+  .m-top { grid-template-rows: auto 1fr; height: auto; min-height: calc(100svh - var(--m-head-h)); }
+  .m-top-pic { aspect-ratio: 3 / 4; }
+  .m-top-pic img { object-position: 22% 50%; }
+  .m-top-band { grid-template-columns: 1fr; row-gap: 12px; align-content: start; padding: 20px var(--m-pad) 24px; }
+  .m-top-c1 { font-size: min(26px, calc((100vw - 2 * var(--m-pad)) / 15.2)); }
+  .m-top-b { font-size: 15px; line-height: 1.85; }
+}
