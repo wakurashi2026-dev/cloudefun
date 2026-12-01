@@ -45,3 +45,76 @@
   var line2 = q('[data-next-line]'), nd = q('[data-next]');
   if (line2 && nd) { nd.textContent = nx[2] + '（' + nx[0] + '月' + nx[1] + '日）'; line2.hidden = false; }
 })();
+
+/* ヘッダーの実際の高さを、STORY の高さに使う */
+(function () {
+  var head = document.querySelector('.m-head');
+  function setH() { if (head) document.documentElement.style.setProperty('--m-head-h', head.offsetHeight + 'px'); }
+  setH(); addEventListener('resize', setH);
+})();
+
+/* STORY：1画面のスライド。章は順番を決めずに（同じ章が続かないように）切り替わり、
+   次の写真は上下左右のどれかから、するりと現れる。目次の線がのびきったら次へ。
+   止めるボタン・写真に触れている間・ほかを見ている間は止まる。動きを減らす設定では自動で切り替えない。 */
+(function () {
+  var stage = document.querySelector('[data-st]');
+  if (!stage) return;
+  var root = stage.closest('.st');
+  var slides = [].slice.call(stage.querySelectorAll('.st-slide'));
+  var btns = [].slice.call(root.querySelectorAll('.st-idx button'));
+  var pause = root.querySelector('.st-pause');
+  var n = slides.length, cur = -1, busy = false, bag = [];
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FROM = ['inset(100% 0 0 0)', 'inset(0 0 100% 0)', 'inset(0 0 0 100%)', 'inset(0 100% 0 0)'];
+  function pick() {
+    if (!bag.length) { bag = slides.map(function (_, i) { return i; }).filter(function (i) { return i !== cur; }); }
+    return bag.splice(Math.floor(Math.random() * bag.length), 1)[0];
+  }
+  function mark(i) {
+    btns.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    var line = btns[i] && btns[i].querySelector('.st-line i');
+    if (line) { line.style.animation = 'none'; void line.offsetWidth; line.style.animation = ''; }
+  }
+  function show(i, instant) {
+    if (i === cur || busy) return;
+    var prev = slides[cur], next = slides[i];
+    bag = bag.filter(function (k) { return k !== i; });
+    mark(i);
+    if (instant || still || !prev) {
+      if (prev) prev.classList.remove('is-on');
+      next.classList.add('is-on'); cur = i; return;
+    }
+    busy = true;
+    next.style.transition = 'none';
+    next.style.clipPath = FROM[Math.floor(Math.random() * FROM.length)];
+    next.style.setProperty('--z', '1.08');
+    next.classList.add('is-in', 'is-on');
+    void next.offsetWidth;
+    next.style.transition = 'clip-path 1.15s cubic-bezier(.65, 0, .35, 1)';
+    next.style.clipPath = 'inset(0 0 0 0)';
+    next.style.setProperty('--z', '1');
+    setTimeout(function () {
+      if (prev) prev.classList.remove('is-on');
+      next.classList.remove('is-in'); next.style.clipPath = ''; next.style.transition = '';
+      cur = i; busy = false;
+    }, 1200);
+  }
+  btns.forEach(function (b, k) { b.addEventListener('click', function () { show(k); }); });
+  // 線がのびきったら次へ（止まっている間は線も止まる）
+  btns.forEach(function (b) { b.querySelector('.st-line i').addEventListener('animationend', function () { if (!root.classList.contains('is-hold')) show(pick()); }); });
+  var held = { btn: false, hover: false, focus: false, away: false, off: true };
+  function sync() { root.classList.toggle('is-hold', held.btn || held.hover || held.focus || held.away || held.off); }
+  if (!still) {
+    root.classList.add('is-auto');
+    pause.addEventListener('click', function () { held.btn = !held.btn; pause.setAttribute('aria-pressed', held.btn ? 'true' : 'false'); pause.setAttribute('aria-label', held.btn ? '自動で切り替える' : '自動で切り替えるのを止める'); sync(); });
+    stage.addEventListener('mouseenter', function () { held.hover = true; sync(); });
+    stage.addEventListener('mouseleave', function () { held.hover = false; sync(); });
+    root.addEventListener('focusin', function () { held.focus = true; sync(); });
+    root.addEventListener('focusout', function () { held.focus = false; sync(); });
+    document.addEventListener('visibilitychange', function () { held.away = document.hidden; sync(); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { held.off = !es[0].isIntersecting; sync(); }, { threshold: 0.4 }).observe(stage);
+    else held.off = false;
+  } else { pause.hidden = true; }
+  sync();
+  show(Math.floor(Math.random() * n), true);   // はじめの章も、毎回ちがう
+})();
