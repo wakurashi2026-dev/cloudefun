@@ -196,3 +196,84 @@ body.numa { background: var(--bg); color: var(--n-text); font-size: 16px; line-h
   .m-hero-text { padding-bottom: 0; }
   .m-hero-photo { max-width: 760px; margin: 0 auto; }
 }
+
+/* ============ 2026-12：STORY を入口のすぐ後に1画面のスライドで。最後に「結び」 ============ */
+
+/* ---------- STORY：1画面で完結するスライド。写真は順番を決めずに切り替わり、写真の中に短冊の札（縦書き） ---------- */
+.st { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - var(--m-head-h)); min-height: 600px; margin-top: clamp(64px, 9vw, 104px); }
+.st-stage { position: relative; overflow: hidden; background: #2b2d31; }
+.st-slide { position: absolute; inset: 0; display: block; color: inherit; text-decoration: none; visibility: hidden; }
+.st-slide.is-on { visibility: visible; }
+.st-slide.is-in { z-index: 2; }
+.st-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 50%); transform: scale(var(--z, 1)); transition: transform 1.8s cubic-bezier(.22, 1, .36, 1); }
+/* 短冊：ページの地と同じ色、墨の縦書き。左右どちらかに */
+.st-plate { position: absolute; top: 50%; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 26px 30px 24px; background: var(--bg); color: var(--ink); opacity: 0; transform: translateY(calc(-50% + 12px)); transition: opacity .3s ease, transform .3s ease; }
+.st-slide[data-side="left"] .st-plate { left: max(var(--m-pad), calc((100vw - 1200px) / 2 + var(--m-pad))); }
+.st-slide[data-side="right"] .st-plate { right: max(var(--m-pad), calc((100vw - 1200px) / 2 + var(--m-pad))); }
+.st-slide.is-on .st-plate { opacity: 1; transform: translateY(-50%); transition: opacity .8s ease .55s, transform 1s cubic-bezier(.22, 1, .36, 1) .55s; }
+.st-no { font: 500 12px/1 var(--head); letter-spacing: 0.22em; color: var(--sabi); }
+.st-v { writing-mode: vertical-rl; height: 18em; font-size: 15px; }
+.st-t { display: block; margin-left: 20px; font: 700 26px/1.5 var(--head); letter-spacing: 0.16em; color: var(--head-ink); }
+.st-x { display: block; font: 400 15px/2.15 var(--head); letter-spacing: 0.1em; }
+.tcy { text-combine-upright: all; }
+.st-more { display: inline-block; padding-bottom: 4px; border-bottom: 1px solid var(--sabi); font: 500 12.5px/1.6 var(--jp); letter-spacing: 0.12em; }
+.st-more::after { content: "→"; margin-left: .6em; color: var(--sabi); }
+.st-slide:hover .st-more, .st-slide:focus-visible .st-more { color: var(--gosu); }
+/* 下の帯：見出しと、章の目次（いまの章は錆の線がのびる）と、止めるボタン */
+.st-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: clamp(20px, 3vw, 48px); width: 100%; max-width: 1200px; margin: 0 auto; padding: 12px var(--m-pad) 14px; box-sizing: border-box; }
+.st-name { display: flex; align-items: baseline; gap: 14px; margin: 0; }
+.st-en { font: 700 22px/1 var(--head); letter-spacing: 0.04em; color: var(--gosu); }
+.st-sub { font: 700 11.5px/1 var(--head); letter-spacing: 0.14em; color: var(--head-ink); }
+.st-idx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.st-idx button { display: block; width: 100%; padding: 8px 0 6px; border: 0; background: none; cursor: pointer; text-align: left; color: #74777e; }
+.st-line { display: block; height: 2px; margin-bottom: 10px; background: var(--line); overflow: hidden; }
+.st-line i { display: block; width: 0; height: 100%; background: var(--sabi); }
+.st-idx-no { margin-right: .8em; font: 500 12px/1 var(--head); letter-spacing: 0.16em; color: var(--sabi); }
+.st-idx-t { font: 500 13px/1 var(--head); letter-spacing: 0.08em; }
+.st-idx button[aria-current="true"] { color: var(--ink); }
+.st-idx button[aria-current="true"] .st-line i { width: 100%; }
+.st.is-auto .st-idx button[aria-current="true"] .st-line i { width: 0; animation: stFill var(--st-dur, 6.5s) linear forwards; }
+.st.is-hold .st-line i { animation-play-state: paused !important; }
+@keyframes stFill { to { width: 100%; } }
+.st-pause { position: relative; width: 38px; height: 38px; padding: 0; border: 1px solid #a9adb3; border-radius: 4px; background: #FDFDFD; cursor: pointer; }
+.st-pause span::before, .st-pause span::after { content: ""; position: absolute; top: 12px; width: 3px; height: 12px; background: var(--ink); }
+.st-pause span::before { left: 14px; } .st-pause span::after { left: 20px; }
+.st-pause[aria-pressed="true"] span::before { left: 15px; width: 0; height: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--ink); }
+.st-pause[aria-pressed="true"] span::after { display: none; }
+.st-pause:hover { background: #F0F1F3; } .st-pause:active { background: #8791A0; }
+@media (max-width: 759px) {
+  .st { min-height: 560px; }
+  .st-slide img { object-position: var(--op-sp, var(--op, 50% 50%)); }
+  .st-plate { top: auto; bottom: 14px; gap: 14px; padding: 18px 18px 16px; transform: translateY(12px); }
+  .st-slide.is-on .st-plate { transform: none; }
+  .st-slide[data-side="left"] .st-plate { left: 12px; } .st-slide[data-side="right"] .st-plate { right: 12px; }
+  .st-v { height: 16.5em; font-size: 13px; }
+  .st-t { margin-left: 14px; font-size: 21px; }
+  .st-x { font-size: 13px; line-height: 2; }
+  .st-more { font-size: 12px; }
+  .st-bar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; padding: 8px var(--m-pad) 10px; }
+  .st-sub, .st-idx-t { display: none; }
+  .st-en { font-size: 18px; }
+  .st-idx { gap: 10px; }
+  .st-idx button { padding: 10px 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .st-slide img, .st-plate { transition: none !important; } }
+
+/* ---------- 結び（フッターの前の1画面：写真と、野﨑さんの言葉と、ショップへ） ---------- */
+.cl { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 4.5vw, 64px); align-items: center; max-width: 1200px; margin: clamp(80px, 11vw, 128px) auto 0; padding: 0 var(--m-pad) clamp(64px, 8vw, 96px); }
+.cl-pic { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+.cl-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; }
+.cl-quote { font: 500 clamp(17px, 1.7vw, 21px)/2.1 var(--head); letter-spacing: 0.1em; color: var(--head-ink); }
+.cl-quote .nb { display: block; }
+.cl-by { display: block; margin-top: 14px; font: 400 13px/1.8 var(--jp); letter-spacing: 0.12em; color: #62666E; }
+.cl-go { max-width: 360px; margin: clamp(28px, 3vw, 40px) 0 0; }
+@media (max-width: 759px) {
+  .cl { grid-template-columns: 1fr; row-gap: 28px; }
+  .cl-body { text-align: center; }
+  .cl-quote .nb { display: inline-block; }
+  .cl-go { margin-inline: auto; }
+}
+/* 1120px 未満は、帯の小見出しを外して、章の名前を1行に */
+@media (max-width: 1119px) { .st-sub { display: none; } }
+.st-idx-t { white-space: nowrap; }
+.st-idx button[aria-current="true"] .st-line { background: rgba(138, 85, 54, .25); }
