@@ -152,3 +152,14 @@ body.numa { background: var(--bg); color: var(--n-text); font-size: 16px; line-h
 .m-makers a { color: inherit; text-decoration: none; padding-block: 6px; }
 .m-makers a:hover, .m-makers a:focus-visible { color: var(--gosu); text-decoration: underline; text-decoration-color: var(--sabi); text-underline-offset: .3em; }
 @media (min-width: 860px) { .m-hero-text { padding-bottom: 0; } }
+
+/* 入口：写真を文字で挟む。上に一言とキャッチ1行目、下に大きめのキャッチ2・3行目と作り手（2026-12） */
+.m-hero { display: block; max-width: 1080px; padding-top: clamp(28px, 5vw, 56px); }
+.m-hero-text { padding-bottom: clamp(18px, 2.6vw, 28px); }
+.m-c1 .nw { display: inline-block; }
+.m-hero-below { padding-top: clamp(24px, 4vw, 44px); text-align: center; }
+.m-below { color: var(--ink); }
+.m-b { display: block; font: 500 clamp(16px, 2.6vw, 30px)/1.75 var(--head); letter-spacing: 0.1em; }
+.m-b + .m-b { margin-top: clamp(4px, .8vw, 10px); }
+.m-b .nw { display: inline-block; }
+@media (min-width: 860px) { .m-hero { display: block; } .m-hero-text { padding-bottom: clamp(18px, 2.6vw, 28px); } }
