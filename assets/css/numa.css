@@ -166,3 +166,22 @@ body.numa { background: var(--bg); color: var(--n-text); font-size: 16px; line-h
 /* キャッチ1行目は、どの幅でも1行で（スマホは画面の幅に合わせて文字を小さく） */
 .m-c1 { white-space: nowrap; }
 @media (max-width: 759px) { .m-c1 { font-size: min(26px, calc((100vw - 2 * var(--m-pad)) / 15.2)); } }
+
+/* ヘッダー：野﨑さんの一言を、ロゴの左に（そのままロゴへ続く）。線はなし。
+   スマホは1段目の左の空きに、左詰めの2行（2行目は2字下げ） */
+.m-head-row { position: relative; }
+.m-hq { position: absolute; top: 50%; right: calc(50% + 46px + 16px); transform: translateY(-50%); margin: 0; font: 500 15px/1.4 var(--head); letter-spacing: 0.14em; color: var(--ink); white-space: nowrap; }
+/* 1120px 未満は、目次と一言がぶつかるので、ヘッダーをスマホと同じ2段に（1段目：一言・ロゴ・SHOP、2段目：目次） */
+@media (max-width: 1119px) {
+  :root { --m-head-h: 96px; }
+  .m-head-row { grid-template-areas: "x logo shop" "nav nav nav"; padding-top: 6px; padding-bottom: 0; }
+  .m-logo { grid-area: logo; } .m-shop { grid-area: shop; }
+  .m-nav { grid-area: nav; justify-content: center; margin-top: 4px; }
+  .m-nav a { padding: 12px 8px; }
+  .m-hq { position: static; transform: none; grid-area: x; justify-self: start; align-self: center; font-size: 14px; line-height: 1.45; }
+}
+@media (max-width: 859px) {
+  .m-hq { position: static; transform: none; grid-area: x; justify-self: start; align-self: center; font-size: 12.5px; line-height: 1.45; letter-spacing: 0.1em; }
+  .m-hq .nw { display: block; }
+  .m-hq .m-hq-2 { padding-left: 2em; }
+}
