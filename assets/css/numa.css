@@ -144,3 +144,11 @@ body.numa { background: var(--bg); color: var(--n-text); font-size: 16px; line-h
 @media (min-width: 760px) { .n-seasons { gap: 10px; } .n-seasons img { aspect-ratio: 4 / 3; } }
 
 :focus-visible { outline: 2px solid var(--gosu); outline-offset: 3px; }
+
+/* 入口：キャッチの「料理人野﨑洋光」は作り手のページへ。その下に作り手の行 */
+.m-name { color: inherit; text-decoration: underline; text-decoration-color: var(--sabi); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.m-name:hover, .m-name:focus-visible { color: var(--gosu); }
+.m-makers { margin-top: clamp(12px, 1.6vw, 18px); font: 400 clamp(12.5px, 1.1vw, 13.5px)/1.9 var(--jp); letter-spacing: 0.1em; color: #62666E; }
+.m-makers a { color: inherit; text-decoration: none; padding-block: 6px; }
+.m-makers a:hover, .m-makers a:focus-visible { color: var(--gosu); text-decoration: underline; text-decoration-color: var(--sabi); text-underline-offset: .3em; }
+@media (min-width: 860px) { .m-hero-text { padding-bottom: 0; } }
