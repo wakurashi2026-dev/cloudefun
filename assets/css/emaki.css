@@ -339,3 +339,28 @@ body{overflow-x:clip}
 .ssn-a{display:block;font:700 clamp(20px,2.6vw,32px)/1.6 var(--min);letter-spacing:.14em}
 .ssn-b{display:block;font:400 15px/1.8 var(--min);letter-spacing:.1em;color:#555}
 @media(prefers-reduced-motion:reduce){.emaki-top .ki span:nth-child(1){opacity:.8}}
+
+/* ======== 第5弾の直し ======== */
+/* 季節の札：白の80%で写真を透かす */
+.ssn-t{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.ssn-b{color:#444}
+/* 入口の「季」は白地・白黒の写真、絵巻の写真は白黒から色が現れる（第4弾のまま） */
+.emaki-top .ki span{filter:grayscale(1) contrast(1.05)}
+@keyframes kifade7{0%{opacity:0;background-position:42% 50%}3%,14%{opacity:1}18%,100%{opacity:0;background-position:58% 50%}}
+.pan-fig img{filter:grayscale(1)!important;transition:filter 1.4s ease .2s}
+.pan.in .pan-fig img{filter:none!important}
+.emaki:not(.is-h) .pan-fig img{filter:none!important}
+@media(prefers-reduced-motion:reduce){
+  .emaki-top .ki span{animation:none;filter:none}
+  .emaki-top .ki span:nth-child(1){opacity:1}
+  .pan-fig img{filter:none!important;transition:none}
+}
+/* 野﨑さんの写真：全幅、カラー */
+.chef{position:relative;background:#fff}
+.chef img{display:block;width:100%;height:auto;max-height:86vh;object-fit:cover;object-position:50% 40%}
+.chef-q{position:absolute;left:clamp(16px,4vw,64px);bottom:clamp(16px,4vw,48px);margin:0;background:rgba(255,255,255,.8);padding:18px 28px;font:700 clamp(18px,2.4vw,30px)/1.6 var(--min);letter-spacing:.14em;color:var(--ink)}
+.chef-by{display:block;font:400 14px/1.8 var(--min);letter-spacing:.12em;color:#444}
+/* 価格を主役に：絵巻の価格を大きく、ボタンは幅広に */
+.pan .tile-price{font-size:clamp(30px,3.2vw,44px)}
+.pan .tile-price small{font-size:13px}
+@media(max-width:759px){.chef-q{position:static;background:#fff;padding:16px 18px}}
