@@ -152,3 +152,6 @@ body{overflow-x:clip}
 .pr-band{font-family:var(--min);color:var(--sabi);letter-spacing:.18em}
 .pr-who button[aria-pressed="true"]{background:var(--gosu);color:#fff;border-color:var(--gosu)}
 .pr-main{font-family:var(--min)}
+
+/* 呉須・錆の面では（税込）も面の文字色に */
+.pan:nth-child(3n+2) .tile-price small,.pan:nth-child(3n) .tile-price small{color:inherit}

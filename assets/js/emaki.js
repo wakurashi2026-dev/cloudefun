@@ -39,6 +39,15 @@
   prog.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     var len=em.offsetHeight-innerHeight,i=+b.dataset.i;
     scrollTo({top:em.getBoundingClientRect().top+scrollY+len*i/(pans.length-1)+2,behavior:rm?'auto':'smooth'})});
+  var pin=em.querySelector('.pin');
+  em.addEventListener('focusin',function(e){
+    if(!on)return;
+    pin.scrollLeft=0;
+    var p=e.target.closest&&e.target.closest('.pan');if(!p)return;
+    var i=pans.indexOf(p),len=em.offsetHeight-innerHeight;
+    scrollTo({top:em.getBoundingClientRect().top+scrollY+len*i/(pans.length-1)+2,behavior:'auto'});
+  });
+  pin.addEventListener('scroll',function(){pin.scrollLeft=0});
   addEventListener('scroll',sc,{passive:true});addEventListener('resize',set);
   mq.addEventListener&&mq.addEventListener('change',set);set();
 })();
