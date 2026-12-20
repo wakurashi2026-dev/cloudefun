@@ -7,8 +7,7 @@
   var cur=SK[ci],nx=SK[(ci+1)%SK.length];
   var sec=document.querySelector('[data-season]');
   if(sec){
-    var im=sec.querySelector('[data-season-img]');
-    im.src='assets/img/sb-'+{'春':'spring','夏':'summer','秋':'autumn','冬':'winter'}[cur[3]]+'.webp';
+    sec.style.backgroundImage='url(assets/img/sb-'+{'春':'spring','夏':'summer','秋':'autumn','冬':'winter'}[cur[3]]+'.webp)';
     sec.querySelector('[data-season-t]').innerHTML='<span class="ssn-a">今は'+cur[3]+'、'+cur[2]+'</span><span class="ssn-b">'+nx[0]+'月'+nx[1]+'日から'+nx[2]+'</span>';
   }
   // ヘッダー：入口を過ぎたら紙の色に

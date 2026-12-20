@@ -364,3 +364,14 @@ body{overflow-x:clip}
 .pan .tile-price{font-size:clamp(30px,3.2vw,44px)}
 .pan .tile-price small{font-size:13px}
 @media(max-width:759px){.chef-q{position:static;background:#fff;padding:16px 18px}}
+
+/* ======== 第6弾：カラー／季節の段は案Bの作り（背景は固定、スクロールしても写真はついてこない） ======== */
+.emaki-top .ki span{filter:none!important}
+@keyframes kifade7{0%{opacity:0;background-position:42% 50%}3%,14%{opacity:.8}18%,100%{opacity:0;background-position:58% 50%}}
+@media(prefers-reduced-motion:reduce){.emaki-top .ki span:nth-child(1){opacity:.8}}
+.pan-fig img,.pan.in .pan-fig img{filter:none!important;transition:none}
+.ssn{height:clamp(260px,40vw,480px);min-height:0;display:grid;place-items:center;overflow:hidden;background:#EEEEEC center/cover no-repeat fixed}
+.ssn-ph{display:none}
+.ssn-t{padding:22px 30px}
+@supports (-webkit-touch-callout:none){.ssn{background-attachment:scroll}}
+@media(max-width:759px){.ssn{background-attachment:scroll}}
