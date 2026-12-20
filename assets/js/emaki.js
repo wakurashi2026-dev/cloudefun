@@ -1,7 +1,7 @@
 (function(){
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 節気（日付で自動）
-  var SK=[[1,5,'小寒','冬'],[1,20,'大寒','冬'],[2,4,'立春','春'],[2,19,'雨水','春'],[3,5,'啓蟄','春'],[3,20,'春分','春'],[4,4,'清明','春'],[4,20,'穀雨','春'],[5,5,'立夏','夏'],[5,21,'小満','夏'],[6,5,'芒種','夏'],[6,21,'夏至','夏'],[7,7,'小暑','夏'],[7,22,'大暑','夏'],[8,7,'立秋','秋'],[8,23,'処暑','秋'],[9,7,'白露','秋'],[9,23,'秋分','秋'],[10,8,'寒露','秋'],[10,23,'霜降','秋'],[11,7,'立冬','冬'],[11,22,'小雪','冬'],[12,7,'大雪','冬'],[12,21,'冬至','冬']];
+  var SK=[[1,6,'小寒','冬'],[1,20,'大寒','冬'],[2,4,'立春','春'],[2,19,'雨水','春'],[3,6,'啓蟄','春'],[3,21,'春分','春'],[4,5,'清明','春'],[4,20,'穀雨','春'],[5,6,'立夏','夏'],[5,21,'小満','夏'],[6,6,'芒種','夏'],[6,21,'夏至','夏'],[7,7,'小暑','夏'],[7,23,'大暑','夏'],[8,8,'立秋','秋'],[8,23,'処暑','秋'],[9,8,'白露','秋'],[9,23,'秋分','秋'],[10,8,'寒露','秋'],[10,23,'霜降','秋'],[11,7,'立冬','冬'],[11,22,'小雪','冬'],[12,7,'大雪','冬'],[12,22,'冬至','冬']];
   var n=new Date(),md=(n.getMonth()+1)*100+n.getDate(),ci=SK.length-1;
   SK.forEach(function(k,i){if(k[0]*100+k[1]<=md)ci=i});
   var cur=SK[ci],nx=SK[(ci+1)%SK.length];
@@ -27,10 +27,10 @@
   function sc(){
     if(!on)return;
     var r=em.getBoundingClientRect(),len=r.height-innerHeight;
-    var t=Math.min(Math.max(-r.top/len,0),1),x=t*(pans.length-1);
+    var t=Math.min(Math.max(-r.top/len,0),1),x=t*(pans.length-1);var xi=Math.floor(x),xf=x-xi;xf=xf<.3?0:xf>.7?1:(xf-.3)/.4;x=Math.min(xi+xf,pans.length-1);
     track.style.transform='translate3d('+(-x*100)+'vw,0,0)';
     bars.forEach(function(b,i){b.style.setProperty('--p',Math.min(Math.max(x-i+1,0),1))});
-    pans.forEach(function(p,i){if(Math.abs(x-i)<.55)p.classList.add('in')});
+    pans.forEach(function(p,i){if(Math.abs(x-i)<.9)p.classList.add('in')});
   }
   function set(){
     on=mq.matches&&!rm;

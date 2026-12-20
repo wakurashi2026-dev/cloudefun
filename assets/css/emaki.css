@@ -375,3 +375,44 @@ body{overflow-x:clip}
 .ssn-t{padding:22px 30px}
 @supports (-webkit-touch-callout:none){.ssn{background-attachment:scroll}}
 @media(max-width:759px){.ssn{background-attachment:scroll}}
+
+/* ======== 第6弾の仕上げ（Opus の洗い出しから） ======== */
+/* 色：青みを抜いて無彩色に */
+:root{--ink:#262626;--slate:#555;--mist:#DADAD8;--line:#D6D6D4;--gosu:#262626}
+body{color:var(--ink)}
+.site-head{background:rgba(238,238,236,.96)}
+.foot{background:#262626}
+.foot .copy{color:#9e9e9e;border-top-color:#4a4a4a}
+.foot-note{border-bottom-color:#4a4a4a}
+.wave path:nth-child(1){fill:#E2E2E0}.wave path:nth-child(2){fill:#9A9A98}.wave path:nth-child(3){fill:#262626}
+.btn-solid{background:#262626;border-color:#262626}
+/* スマホの入口：キャッチをサブキャッチより大きく */
+@media(max-width:899px){.emaki-top .hero .catch{font-size:clamp(24px,7vw,34px)}}
+/* 価格から比べる：行は横書きに戻し、読みやすく（「お品書き」の縦見出しは残す） */
+@media(min-width:900px){
+  .pr-list{display:block;direction:ltr;overflow:visible;padding:0}
+  .pr-list li{writing-mode:horizontal-tb;border-left:0;border-bottom:1px solid var(--line);padding:12px 0 2px;height:auto;display:block}
+  .pr-row{display:flex}
+  .pr-main,.pr-p{font:700 18px/1.7 var(--min);padding-top:0}
+  .pr-ref{align-self:auto;font-size:13px}
+}
+/* 下の階層の頭：番号は左に、縦書きの副題は右に */
+.gp-head .num{right:auto;left:clamp(8px,3vw,48px)}
+/* 絵巻：番号は薄く、バーは地に溶かす */
+.emaki-top .pan .num{opacity:.07}
+.emaki-top .emaki.is-h .prog{background:none}
+.emaki.is-h .pan{padding-bottom:104px}
+/* 入口の後の帯 */
+.cx-sub{padding-bottom:clamp(56px,8vw,96px)}
+/* トップの面は白と #EEEEEC の2色で交互に */
+.emaki-top .pan:nth-child(n){background:#fff}
+.emaki-top .pan:nth-child(even){background:#EEEEEC}
+.emaki-top #gift,.emaki-top #makers{background:#fff}
+.emaki-top #gift .tile-ph{background:#EEEEEC}
+.emaki-top #makers .maker-img{background:#EEEEEC}
+/* 下の階層の段 */
+.gp-buy .tile-price{font:700 clamp(28px,3vw,40px)/1.3 var(--min);margin-top:12px}
+.gp-hero+.gp-pick,.gp-seasons+.gp-detail{border-top:0}
+.gp-hero .gp-label{font:700 12.5px/1.6 var(--jp);letter-spacing:.3em}
+/* スマホの MAKERS のボタン */
+@media(max-width:759px){.emaki-top #makers .btn{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}}
