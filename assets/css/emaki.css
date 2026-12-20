@@ -416,3 +416,28 @@ body{color:var(--ink)}
 .gp-hero .gp-label{font:700 12.5px/1.6 var(--jp);letter-spacing:.3em}
 /* スマホの MAKERS のボタン */
 @media(max-width:759px){.emaki-top #makers .btn{display:flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}}
+
+/* ======== 第7弾：入口＝写真は100％、その上の白80％の面を「季」の形に抜く ======== */
+.emaki-top .hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#fff}
+.emaki-top .hero .ki{position:absolute;inset:0;width:auto;height:auto;font-size:min(70vh,46vw);justify-self:auto;z-index:0}
+.emaki-top .hero .copy{grid-column:2;position:relative;z-index:2}
+.emaki-top .hero::before,.emaki-top .hero::after{z-index:1}
+.emaki-top .ki span{position:absolute;inset:0;opacity:0;animation:kifade7 28s infinite;background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),var(--p) center/cover no-repeat;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;filter:none!important}
+.emaki-top .ki span::before{content:none}
+.emaki-top .ki span i{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-start;padding-left:clamp(16px,6vw,120px);font:900 1em/1 var(--min);font-style:normal;background:var(--p) center/cover no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}
+.emaki-top .ki span:nth-child(1){--p:url(../img/gallery-02.webp);background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url(../img/gallery-02.webp);animation-delay:0s}
+.emaki-top .ki span:nth-child(2){--p:url(../img/gallery-01.webp);background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url(../img/gallery-01.webp)}
+.emaki-top .ki span:nth-child(3){--p:url(../img/top-0226c-1920.webp);background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url(../img/top-0226c-1920.webp)}
+.emaki-top .ki span:nth-child(4){--p:url(../img/gallery-03.webp);background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url(../img/gallery-03.webp)}
+.emaki-top .ki span:nth-child(5){--p:url(../img/gallery-04.webp);background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url(../img/gallery-04.webp)}
+.emaki-top .ki span:nth-child(6){--p:url(../img/gallery-05.webp);background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url(../img/gallery-05.webp)}
+.emaki-top .ki span:nth-child(7){--p:url(../img/gallery-06.webp);background-image:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.8)),url(../img/gallery-06.webp)}
+.emaki-top .ki b{display:none}
+@keyframes kifade7{0%{opacity:0}3%,14%{opacity:1}18%,100%{opacity:0}}
+@media(max-width:899px){
+  .emaki-top .hero{grid-template-columns:1fr}
+  .emaki-top .hero .ki{font-size:min(70vw,38vh)}
+  .emaki-top .ki span i{align-items:flex-start;justify-content:center;padding:150px 0 0}
+  .emaki-top .hero .copy{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){.emaki-top .ki span{animation:none}.emaki-top .ki span:nth-child(1){opacity:1}}
