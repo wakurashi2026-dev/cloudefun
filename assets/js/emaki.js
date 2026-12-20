@@ -2,14 +2,14 @@
   var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // 節気（日付で自動）
   var SK=[[1,5,'小寒','冬'],[1,20,'大寒','冬'],[2,4,'立春','春'],[2,19,'雨水','春'],[3,5,'啓蟄','春'],[3,20,'春分','春'],[4,4,'清明','春'],[4,20,'穀雨','春'],[5,5,'立夏','夏'],[5,21,'小満','夏'],[6,5,'芒種','夏'],[6,21,'夏至','夏'],[7,7,'小暑','夏'],[7,22,'大暑','夏'],[8,7,'立秋','秋'],[8,23,'処暑','秋'],[9,7,'白露','秋'],[9,23,'秋分','秋'],[10,8,'寒露','秋'],[10,23,'霜降','秋'],[11,7,'立冬','冬'],[11,22,'小雪','冬'],[12,7,'大雪','冬'],[12,21,'冬至','冬']];
-  var band=document.querySelector('[data-band]');
-  if(band){
-    var n=new Date(),md=(n.getMonth()+1)*100+n.getDate(),ci=SK.length-1;
-    SK.forEach(function(k,i){if(k[0]*100+k[1]<=md)ci=i});
-    var cur=SK[ci],nx=SK[(ci+1)%SK.length];
-    var line='今は'+cur[3]+'、'+cur[2]+'　'+nx[0]+'月'+nx[1]+'日から'+nx[2];
-    var it=[line,'季節は、いつもの食卓にあった',line,'和に気づく、コラボレーションギフト'];
-    band.innerHTML=it.concat(it).map(function(t){return '<span>'+t+'</span>'}).join('');
+  var n=new Date(),md=(n.getMonth()+1)*100+n.getDate(),ci=SK.length-1;
+  SK.forEach(function(k,i){if(k[0]*100+k[1]<=md)ci=i});
+  var cur=SK[ci],nx=SK[(ci+1)%SK.length];
+  var sec=document.querySelector('[data-season]');
+  if(sec){
+    var im=sec.querySelector('[data-season-img]');
+    im.src='assets/img/sb-'+{'春':'spring','夏':'summer','秋':'autumn','冬':'winter'}[cur[3]]+'.webp';
+    sec.querySelector('[data-season-t]').innerHTML='<span class="ssn-a">今は'+cur[3]+'、'+cur[2]+'</span><span class="ssn-b">'+nx[0]+'月'+nx[1]+'日から'+nx[2]+'</span>';
   }
   // ヘッダー：入口を過ぎたら紙の色に
   var head=document.querySelector('.emaki-top .site-head'),hero=document.querySelector('.hero');

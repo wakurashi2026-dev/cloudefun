@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap">
 <link rel="stylesheet" href="assets/css/top.css?v=571">
-<link rel="stylesheet" href="assets/css/emaki.css?v=6">
+<link rel="stylesheet" href="assets/css/emaki.css?v=9">
 <link rel="stylesheet" href="assets/css/a11y.css?v=2">
 <link rel="expect" href="#gallery" blocking="render">
 <script>/* ページをまたいで写真がつながる：押した写真（戻ってきたときはその写真）だけに名前を付ける */
@@ -47,13 +47,12 @@ addEventListener('pagereveal',function(e){var a=window.navigation&&navigation.ac
 
 <main>
 <section class="hero" id="top" aria-label="和季づき">
-  <div class="ki" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><b>季</b></div>
+  <div class="ki" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><b>季</b></div>
   <div class="copy">
     <h1 class="catch"><span>季節は、</span><span>いつもの食卓にあった</span></h1>
     <p class="sub"><span class="sub-l"><a class="tc-name" href="makers/nozaki/index.html">料理人野﨑洋光</a>と</span><span class="sub-l">有田焼で贈る、</span><span class="sub-l">日々のうつわ</span><span class="sub-l sub-l2">和に気づく、</span><span class="sub-l">コラボレーションギフト</span></p>
   </div>
   <span class="scrollhint" aria-hidden="true"></span>
-  <div class="band" aria-hidden="true"><div data-band></div></div>
 </section>
 
 <section class="cx-sub" aria-label="和季づきについて">
@@ -105,6 +104,10 @@ addEventListener('pagereveal',function(e){var a=window.navigation&&navigation.ac
     </div><div class="prog" data-prog aria-hidden="true"></div></div></div>
     <div class="tan"><div class="prod-body"><p class="prod-no">単品販売</p><h3 class="prod-title"><span class="nw">お取り替え・</span><span class="nw">買い足し</span></h3><p class="prod-text">割れてしまったときのために、うつわを1点から承ります。</p><a class="btn" href="gallery/tanpin/index.html">単品でのご購入について</a></div></div>
     
+</section>
+<section class="chef" id="chef" aria-label="料理人 野﨑洋光">
+  <picture><img src="assets/img/top-0226c-1920.webp" srcset="assets/img/top-0226c-1280.webp 1280w, assets/img/top-0226c-1920.webp 1920w, assets/img/top-0226c-2353.webp 2353w" sizes="100vw" alt="料理人 野﨑洋光さんと、有田焼のうつわ" width="2353" height="1266" loading="lazy"></picture>
+  <p class="chef-q"><span class="nb">食の原点は</span><span class="nb">家庭料理。</span><span class="chef-by">料理人　野﨑洋光</span></p>
 </section>
 <section class="sec" id="gift">
   <div class="col col-mid gift">
@@ -184,6 +187,10 @@ addEventListener('pagereveal',function(e){var a=window.navigation&&navigation.ac
     </div>
   </div>
 </section>
+<section class="ssn" id="season" data-season aria-label="いまの季節">
+  <div class="ssn-ph"><img src="assets/img/sb-winter.webp" alt="" width="1429" height="1101" loading="lazy" data-season-img></div>
+  <p class="ssn-t" data-season-t><span class="ssn-a">今は冬、大雪</span><span class="ssn-b">12月21日から冬至</span></p>
+</section>
 </main>
 <a class="story-fab is-off" tabindex="-1" aria-hidden="true" data-fab-after="gallery" href="https://jihyoue.base.shop/" target="_blank" rel="noopener" aria-label="ショップ（別のページで開きます）"><span>SHOP <span aria-hidden="true">↗</span></span></a>
 <svg class="wave" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 70 L90 40 L170 62 L270 22 L360 58 L450 34 L560 66 L660 28 L760 60 L860 36 L1000 64 L1000 120 L0 120Z" fill="#DCE1E7"/><path d="M0 92 L120 60 L220 84 L330 52 L450 86 L580 56 L700 88 L820 58 L920 84 L1000 70 L1000 120 L0 120Z" fill="#8791A0"/><path d="M0 108 L140 84 L260 104 L400 80 L540 106 L690 82 L830 104 L950 88 L1000 96 L1000 120 L0 120Z" fill="#22252B"/></svg>
@@ -202,6 +209,6 @@ addEventListener('pagereveal',function(e){var a=window.navigation&&navigation.ac
 </footer>
 <script src="assets/js/site.js" defer></script>
 <script src="assets/js/top.js?v=15" defer></script>
-<script src="assets/js/emaki.js?v=4" defer></script>
+<script src="assets/js/emaki.js?v=5" defer></script>
 </body>
 </html>
