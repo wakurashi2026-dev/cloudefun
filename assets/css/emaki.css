@@ -235,3 +235,45 @@ body{overflow-x:clip}
 }
 .gp-buy .tile-price small{color:inherit}
 .pr-set{background:#fff;border-color:#ddd}
+
+/* ======== トップだけ：黒い面をやめ、白よりの淡いグレーの面に ======== */
+.emaki-top{--lg1:#DEDEDC;--lg2:#E7E7E5;--lg3:#D2D2D0;--ink2:#22252B}
+.emaki-top .site-head,.emaki-top .site-head.on{background:rgba(238,238,236,.96);color:var(--ink)}
+.emaki-top .site-head .head-q,.emaki-top .sn a,.emaki-top .site-head.on .head-q,.emaki-top .site-head.on .sn a{color:var(--ink)}
+.emaki-top .head-logo img,.emaki-top .site-head.on .head-logo img{filter:none;mix-blend-mode:multiply}
+.emaki-top .sn-track,.emaki-top .site-head.on .sn-track{border-bottom-color:var(--line)}
+.emaki-top .sn-bar,.emaki-top .site-head.on .sn-bar{background:var(--ink)}
+.emaki-top .hero{background:var(--lg1);color:var(--ink)}
+.emaki-top .ki b{-webkit-text-stroke:1px rgba(0,0,0,.14)}
+.emaki-top .hero .catch,.emaki-top .hero .sub,.emaki-top .hero .sub a{color:var(--ink)}
+.emaki-top .hero .sub a{text-decoration-color:var(--ink)}
+.emaki-top .hero .sub a::after{color:var(--ink)}
+.emaki-top .hero .scrollhint::after{background:var(--ink)}
+.emaki-top .band{background:var(--ink);color:#fff}
+.emaki-top #gallery{background:var(--lg2);color:var(--ink)}
+.emaki-top #gallery .sec-en,.emaki-top #gallery .sec-sub,.emaki-top #gallery .gal-lead,.emaki-top #gallery .gal-after,.emaki-top #gallery .gal-quote{color:var(--ink)}
+.emaki-top #gallery .gal-after{border-color:rgba(0,0,0,.25)}
+.emaki-top #gallery .sec-head::after{background:var(--ink)}
+.emaki-top #gallery .gal-price .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.emaki-top .pan:nth-child(3n+2){background:var(--lg1);color:var(--ink)}
+.emaki-top .pan:nth-child(3n){background:var(--lg3);color:var(--ink)}
+.emaki-top .pan:nth-child(3n+1) .no{color:#555}
+.emaki-top .pan:nth-child(n) .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.emaki-top .pan .btn:active{background:#8a8a8a!important;border-color:#8a8a8a!important;color:#fff!important}
+.emaki-top .pan .num{-webkit-text-stroke-color:#000;opacity:.1}
+.emaki-top .emaki.is-h .prog{background:var(--lg2)}
+.emaki-top .prog button::before{background:rgba(0,0,0,.2)}
+.emaki-top .prog button::after{background:var(--ink)}
+.emaki-top #gift{background:var(--lg1);color:var(--ink)}
+.emaki-top #gift .sec-en,.emaki-top #gift .gift-title,.emaki-top #gift p{color:var(--ink)}
+.emaki-top #gift .sec-sub{color:#555}
+.emaki-top #gift .sec-head::after{background:var(--ink)}
+.emaki-top #gift .tile-ph{background:var(--lg3);color:#555}
+.emaki-top #gift .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.emaki-top #makers{background:var(--lg3);color:var(--ink)}
+.emaki-top #makers .sec-en,.emaki-top #makers h3,.emaki-top #makers .maker-name,.emaki-top #makers .sec-sub,.emaki-top #makers .maker-text,.emaki-top #makers .maker-tag,.emaki-top #makers .concept-lines{color:var(--ink)}
+.emaki-top #makers .sec-head::after{background:var(--ink)}
+.emaki-top #makers .makers,.emaki-top #makers .maker{border-color:rgba(0,0,0,.25)}
+.emaki-top #makers .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.emaki-top .pan:nth-child(3n+1){background:#fff}
+.emaki-top #gallery{background:#fff}
