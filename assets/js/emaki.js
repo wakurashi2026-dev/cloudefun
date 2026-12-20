@@ -21,7 +21,7 @@
   // 絵巻：広い画面だけ、縦に送ると横に流れる
   var em=document.querySelector('[data-emaki]');if(!em)return;
   var track=em.querySelector('.track'),pans=[].slice.call(track.children),prog=em.querySelector('[data-prog]');
-  var mq=matchMedia('(min-width: 0px)'),on=false,bars=[];
+  var mq=matchMedia('(min-width:900px) and (min-height:640px), (max-width:759px) and (min-height:560px)'),on=false,bars=[];
   em.style.setProperty('--n',pans.length);
   prog.innerHTML=pans.map(function(p,i){return '<button type="button" tabindex="-1" data-i="'+i+'" aria-label="其の'+'一二三四五六'[i]+'へ"></button>'}).join('');
   bars=[].slice.call(prog.children);

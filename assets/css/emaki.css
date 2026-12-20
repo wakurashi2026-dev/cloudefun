@@ -148,7 +148,7 @@ body{overflow-x:clip}
 }
 
 /* ---- 価格から比べる：お品書きの紙 ---- */
-.pr-set{background:#fffdf8;border:1px solid #e3ddd0;box-shadow:0 24px 50px -36px rgba(40,30,10,.45);padding:clamp(20px,4vw,44px)}
+.pr-set{background:#ffffff;border:1px solid #dddddd;box-shadow:0 24px 50px -36px rgba(40,30,10,.45);padding:clamp(20px,4vw,44px)}
 .pr-band{font-family:var(--min);color:var(--sabi);letter-spacing:.18em}
 .pr-who button[aria-pressed="true"]{background:var(--gosu);color:#fff;border-color:var(--gosu)}
 .pr-main{font-family:var(--min)}
@@ -233,3 +233,5 @@ body{overflow-x:clip}
   #makers .maker-text{grid-area:text;margin:0 0 auto;align-self:start}
   #makers .maker .btn{grid-area:btn;margin:0;width:auto;max-width:none;padding-inline:28px}
 }
+.gp-buy .tile-price small{color:inherit}
+.pr-set{background:#fff;border-color:#ddd}

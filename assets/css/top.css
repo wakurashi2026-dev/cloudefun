@@ -856,7 +856,7 @@ body { background: var(--bg); }
 
 @media (max-width: 1119px) { .st-sub { display: none; } }
 .st-idx-t { white-space: nowrap; }
-.st-idx button[aria-current="true"] .st-line { background: rgba(138, 85, 54, .25); }
+.st-idx button[aria-current="true"] .st-line { background: rgba(85, 85, 85, .25); }
 .st { margin-top: 0; }
 .st-bar .st-en { font-family: var(--head); }
 
@@ -942,7 +942,7 @@ body { background: var(--bg); }
   .cx-vt { font-size: 15px; letter-spacing: 0.32em; color: var(--ink); }
 }
 /* 十字の線は呉須を薄めた網。入口の下の線は引かない */
-.cx { --cx-line: rgba(27, 49, 89, 0.25); }
+.cx { --cx-line: rgba(17, 17, 17, 0.25); }
 .cx-v, .cx-c, .cx-e { border-color: var(--cx-line); }
 .cx-sub { border-top: 0; }
 @media (max-width: 759px) {
