@@ -15,10 +15,13 @@
   var head=document.querySelector('.emaki-top .site-head'),hero=document.querySelector('.hero');
   function hd(){if(head&&hero)head.classList.toggle('on',scrollY>hero.offsetHeight*.8)}
   if(head){addEventListener('scroll',hd,{passive:true});hd()}
+  // 下の階層の頭：巨大な枠文字の番号
+  var gh=document.querySelector('.gp-head .gp-no');
+  if(gh){var m=gh.textContent.match(/其の(.)/);if(m){var sp=document.createElement('span');sp.className='num';sp.setAttribute('aria-hidden','true');sp.textContent=m[1];gh.parentNode.insertBefore(sp,gh.parentNode.firstChild)}}
   // 絵巻：広い画面だけ、縦に送ると横に流れる
   var em=document.querySelector('[data-emaki]');if(!em)return;
   var track=em.querySelector('.track'),pans=[].slice.call(track.children),prog=em.querySelector('[data-prog]');
-  var mq=matchMedia('(min-width: 900px)'),on=false,bars=[];
+  var mq=matchMedia('(min-width: 0px)'),on=false,bars=[];
   em.style.setProperty('--n',pans.length);
   prog.innerHTML=pans.map(function(p,i){return '<button type="button" tabindex="-1" data-i="'+i+'" aria-label="其の'+'一二三四五六'[i]+'へ"></button>'}).join('');
   bars=[].slice.call(prog.children);

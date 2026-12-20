@@ -1,5 +1,5 @@
 /* 案B「絵巻」の見た目（全ページ共通）。top.css・sub.css のあと、a11y.css の前に読む */
-:root{--gosu:#1B3159;--gosu2:#13233f;--sabi:#8A5536;--paper:#F3F1EC;--head:"Zen Old Mincho","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--min:var(--head)}
+:root{--gosu:#111111;--gosu2:#000000;--sabi:#555555;--paper:#EEEEEC;--head:"Zen Old Mincho","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;--min:var(--head)}
 body{background:var(--paper)}
 html{scroll-behavior:smooth}
 body{overflow-x:clip}
@@ -7,11 +7,11 @@ body{overflow-x:clip}
 /* ---- ヘッダー：紙の色。トップだけ最初は呉須の上に白 ---- */
 .site-head{background:rgba(243,241,236,.94)}
 .head-q{font-family:var(--min)}
-.emaki-top .site-head{position:fixed;left:0;right:0;top:0;background:transparent;color:#fff;transition:background .4s,color .4s}
+.emaki-top .site-head{position:fixed;left:0;right:0;top:0;background:var(--gosu);color:#fff;transition:background .4s,color .4s}
 .emaki-top .site-head .head-q,.emaki-top .sn a{color:#fff}
 .emaki-top .head-logo img{filter:invert(1);mix-blend-mode:screen}
 .emaki-top .sn-track{border-bottom-color:rgba(255,255,255,.3)}
-.emaki-top .sn-bar{background:#e2b79b}
+.emaki-top .sn-bar{background:#c8c8c8}
 .emaki-top .site-head.on{background:rgba(243,241,236,.95);color:var(--ink)}
 .emaki-top .site-head.on .head-q,.emaki-top .site-head.on .sn a{color:var(--ink)}
 .emaki-top .site-head.on .head-logo img{filter:none;mix-blend-mode:multiply}
@@ -43,8 +43,8 @@ body{overflow-x:clip}
 .hero .sub{writing-mode:vertical-rl;font:400 clamp(15px,1.3vw,18px)/2.1 var(--min);letter-spacing:.12em;margin:0;color:#fff}
 .hero .sub-l{display:block;white-space:nowrap}
 .hero .sub-l2{margin-right:1.2em}
-.hero .sub a{color:#fff;text-decoration:underline;text-decoration-color:#e2b79b;text-underline-offset:6px}
-.hero .sub a::after{content:" ↗";font-size:.8em;color:#e2b79b}
+.hero .sub a{color:#fff;text-decoration:underline;text-decoration-color:#c8c8c8;text-underline-offset:6px}
+.hero .sub a::after{content:" ↗";font-size:.8em;color:#c8c8c8}
 .hero .scrollhint{position:absolute;left:50%;bottom:62px;translate:-50%;width:1px;height:44px;overflow:hidden}
 .hero .scrollhint::after{content:"";display:block;width:1px;height:100%;background:#fff;animation:drop 2s infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -72,9 +72,9 @@ body{overflow-x:clip}
 #gallery .sec-en{color:#fff}
 #gallery .sec-sub,#gallery .gal-lead,#gallery .gal-after,#gallery .gal-quote{color:#fff}
 #gallery .gal-after{border-color:rgba(255,255,255,.3)}
-#gallery .sec-head::after{background:#e2b79b}
+#gallery .sec-head::after{background:#c8c8c8}
 #gallery .gal-price .btn{background:#fff;color:var(--gosu);border-color:#fff}
-#gallery .gal-price .btn:active{background:#8791A0;border-color:#8791A0;color:#fff}
+#gallery .gal-price .btn:active{background:#8a8a8a;border-color:#8a8a8a;color:#fff}
 .emaki{position:relative;margin-top:clamp(36px,6vw,60px)}
 .pan{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(48px,7vw,96px) clamp(16px,5vw,80px);overflow:hidden;min-height:0}
 .pan:nth-child(3n+1){background:var(--paper);color:var(--ink)}
@@ -97,7 +97,7 @@ body{overflow-x:clip}
 .pan .btn{display:inline-flex;width:auto;max-width:none;margin:0;min-height:48px;align-items:center;justify-content:center;padding:0 26px;border-radius:4px;letter-spacing:.08em}
 .pan:nth-child(3n+1) .btn{background:var(--gosu);color:#fff;border-color:var(--gosu)}
 .pan:nth-child(3n+2) .btn,.pan:nth-child(3n) .btn{background:#fff;color:var(--gosu);border-color:#fff}
-.pan .btn:active{background:#8791A0!important;border-color:#8791A0!important;color:#fff!important}
+.pan .btn:active{background:#8a8a8a!important;border-color:#8a8a8a!important;color:#fff!important}
 .tan{background:var(--paper);color:var(--ink);padding:56px 20px;text-align:center}
 .tan .prod-no{color:var(--sabi);font-family:var(--min)}
 .tan .nm,.tan .prod-title{font:700 20px/1.6 var(--min)}
@@ -119,22 +119,22 @@ body{overflow-x:clip}
 .emaki.is-h .prog{position:absolute;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);bottom:16px;z-index:3;display:flex;gap:6px;background:var(--gosu2);padding:0 12px;border-radius:4px}
 .prog button{flex:1;height:44px;background:none;border:0;padding:0;cursor:pointer;position:relative}
 .prog button::before{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:rgba(255,255,255,.25)}
-.prog button::after{content:"";position:absolute;left:0;top:50%;height:3px;width:calc(var(--p,0)*100%);background:#e2b79b}
+.prog button::after{content:"";position:absolute;left:0;top:50%;height:3px;width:calc(var(--p,0)*100%);background:#c8c8c8}
 
 /* ---- GIFT／MAKERS／フッター ---- */
 #gift{background:var(--paper)}
 #makers{background:var(--gosu);color:#fff}
 #makers .sec-en,#makers h3,#makers .maker-name{color:#fff}
 #makers .sec-sub,#makers .maker-text,#makers .maker-tag,#makers .concept-lines{color:#fff}
-#makers .sec-head::after{background:#e2b79b}
+#makers .sec-head::after{background:#c8c8c8}
 #makers .maker-img{background:#fff}
 #makers .btn{background:#fff;color:var(--gosu);border-color:#fff}
-#makers .btn:active{background:#8791A0;border-color:#8791A0;color:#fff}
+#makers .btn:active{background:#8a8a8a;border-color:#8a8a8a;color:#fff}
 .foot{background:var(--ink)}
 
 /* ---- 下の階層：紙の色・呉須・錆、段ごとの面 ---- */
 .gp-head{background:var(--gosu);color:#fff;padding-block:clamp(48px,8vw,88px);text-align:center;margin-bottom:0}
-.gp-head .gp-no,.gp-head .gp-sub{color:#e2b79b;font-family:var(--min)}
+.gp-head .gp-no,.gp-head .gp-sub{color:#c8c8c8;font-family:var(--min)}
 .gp-head .gp-title{color:#fff}
 .gp-label{color:var(--sabi)}
 .gp-h{color:var(--gosu)}
@@ -155,3 +155,81 @@ body{overflow-x:clip}
 
 /* 呉須・錆の面では（税込）も面の文字色に */
 .pan:nth-child(3n+2) .tile-price small,.pan:nth-child(3n) .tile-price small{color:inherit}
+
+/* 絵巻：スマホでも縦に送ると横へ流れる（1画面に収める） */
+@media(max-width:759px){
+  .emaki.is-h .pan{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:14px;padding:116px 18px 76px}
+  .emaki.is-h .pan-fig{aspect-ratio:auto;height:min(30svh,230px)}
+  .emaki.is-h .pan .nm{font-size:22px;margin:6px 0 2px}
+  .emaki.is-h .pan .sb{font-size:16px;margin-bottom:8px}
+  .emaki.is-h .pan .ds{font-size:13px;line-height:1.8;margin-bottom:8px}
+  .emaki.is-h .pan .ds br{display:none}
+  .emaki.is-h .pan .st-set{display:none}
+  .emaki.is-h .pan .tile-price{font-size:22px;margin-bottom:12px}
+  .emaki.is-h .pan .btn{min-height:44px}
+  .emaki.is-h .pan .num{font-size:100vw;bottom:-.1em}
+}
+
+/* ======== 第2弾：モノクロ・もっと案Bに ======== */
+:root{--paper:#EEEEEC;--char:#262626}
+.sn a{letter-spacing:.2em}
+
+/* 下の階層の頭：全面の黒、巨大な枠文字の番号、縦書きの副題 */
+.gp-head{position:relative;overflow:hidden;min-height:clamp(280px,46vh,420px);display:grid;place-content:center;text-align:left;padding-block:clamp(56px,9vw,96px)}
+.gp-head .num{position:absolute;right:-.04em;bottom:-.22em;font:900 min(62vh,52vw)/1 var(--min);color:transparent;-webkit-text-stroke:1.5px #fff;opacity:.16;pointer-events:none;user-select:none}
+.gp-head>*:not(.num){position:relative}
+.gp-head .gp-no{letter-spacing:.3em;font-size:16px;color:#c8c8c8}
+.gp-head .gp-title{font-size:clamp(30px,5.4vw,64px);line-height:1.35;margin-top:10px}
+.gp-head .gp-sub{color:#fff;font-size:clamp(16px,1.6vw,22px);letter-spacing:.14em;margin-top:14px}
+.gp-head .gp-sub::before{content:"";display:inline-block;width:2em;height:1px;background:#fff;vertical-align:middle;margin-right:.6em;opacity:.6}
+@media(min-width:900px){.gp-head .gp-sub{writing-mode:vertical-rl;position:absolute;right:clamp(24px,8vw,140px);top:clamp(56px,9vw,96px);margin:0}.gp-head .gp-sub::before{display:none}}
+
+/* 段ごとの面：全幅に色を敷く */
+.gp-hero,.gp-buy,.gp-seasons{box-shadow:0 0 0 100vmax var(--bgc);clip-path:inset(0 -100vmax);background:var(--bgc)}
+.gp-hero{--bgc:var(--char);color:#fff;max-width:1040px;padding:clamp(48px,8vw,96px) 20px}
+.gp-hero-body{max-width:640px}
+.gp-hero .gp-label{color:#c8c8c8}.gp-hero .gp-h{color:#fff}
+.gp-hero-body p{font:400 clamp(17px,2vw,24px)/2.2 var(--min);letter-spacing:.1em}
+.gp-seasons{--bgc:#fff}
+.gp-buy{--bgc:var(--gosu);color:#fff;max-width:1040px;margin-inline:auto}
+.gp-buy .gp-buy-h{color:#c8c8c8}
+.gp-buy .gp-buy-name{color:#fff;font-size:clamp(22px,3vw,34px)}
+.gp-buy .tile-price{color:#fff}
+.gp-buy .btn{background:#fff;color:var(--gosu);border-color:#fff}
+.gp-buy .btn:active{background:#8a8a8a;color:#fff;border-color:#8a8a8a}
+.gp-buy .gp-buy-acts .btn:not(.btn-solid)::after{color:var(--gosu)}
+.gp-h{font-size:clamp(24px,3vw,36px);letter-spacing:.08em}
+.gp-label{letter-spacing:.3em}
+
+/* 価格から比べる：縦書きのお品書き（広い画面） */
+@media(min-width:900px){
+  .pr-set{padding:44px 130px 44px 24px;position:relative}
+  .pr-set::before{content:"お品書き";position:absolute;top:40px;right:36px;writing-mode:vertical-rl;font:900 44px/1 var(--min);letter-spacing:.3em;color:var(--ink)}
+  .pr-set .pr-band{writing-mode:horizontal-tb}
+  .pr-list{display:flex;direction:rtl;overflow-x:auto;gap:0;padding:14px 0 18px}
+  .pr-list li{direction:ltr;flex:none;writing-mode:vertical-rl;border-bottom:0;border-left:1px solid #e0e0dc;padding:0 18px;height:clamp(340px,52vh,440px);display:flex;gap:14px}
+  .pr-row{display:contents}
+  .pr-main{font:700 20px/1.6 var(--min);letter-spacing:.06em}
+  .pr-p{font:700 20px/1.6 var(--min);padding-top:1.4em}
+  .pr-ref{font-size:13px;line-height:1.7;align-self:end}
+}
+.gp-hero-body{display:block!important;max-width:680px;padding-top:8px}
+@media(min-width:900px){.pr-list li{height:clamp(380px,56vh,480px)}}
+.gp-head .num{bottom:-.08em;opacity:.28;font-size:min(80vh,60vw)}
+/* トップ：GIFT は黒、MAKERS は罫線の行 */
+#gift{background:var(--gosu);color:#fff}
+#gift .sec-en,#gift .gift-title,#gift p{color:#fff}
+#gift .sec-sub{color:#c8c8c8}
+#gift .sec-head::after{background:#c8c8c8}
+#gift .tile-ph{background:var(--char);color:#c8c8c8}
+#gift .btn{background:#fff;color:var(--gosu);border-color:#fff}
+#makers{background:var(--char)}
+@media(min-width:760px){
+  #makers .makers{display:block;border-top:1px solid rgba(255,255,255,.3)}
+  #makers .maker{display:grid;grid-template-columns:200px 1fr auto;grid-template-areas:"img name btn" "img tag btn" "img text btn";column-gap:32px;align-items:center;padding:28px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+  #makers .maker-img{grid-area:img;aspect-ratio:4/3}
+  #makers .maker-name{grid-area:name;font-size:clamp(24px,2.6vw,34px);align-self:end}
+  #makers .maker-tag{grid-area:tag;margin:0}
+  #makers .maker-text{grid-area:text;margin:0 0 auto;align-self:start}
+  #makers .maker .btn{grid-area:btn;margin:0;width:auto;max-width:none;padding-inline:28px}
+}
