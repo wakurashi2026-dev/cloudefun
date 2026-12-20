@@ -36,14 +36,14 @@
       var m = '', b = '';
       D.g.forEach(function (list, gi) {
         var es = ells(list), c = cnt[gi] || 0;
-        if (c === 0) es.forEach(function (e) { m += '<ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="' + e[2] + '" ry="' + e[3] + '" fill="url(#gf-h)" stroke="#1B3159" stroke-width="1.5" stroke-dasharray="5 4"/>'; });
+        if (c === 0) es.forEach(function (e) { m += '<ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="' + e[2] + '" ry="' + e[3] + '" fill="url(#gf-h)" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4"/>'; });
         else if (c > 1 && es.length) {
           es.sort(function (a, z) { return z[2] * z[3] - a[2] * a[3]; });
           var e = es[0], bx = e[0] + e[2] * 0.55, by = e[1] - e[3] * 0.75;
-          b += '<circle cx="' + bx + '" cy="' + by + '" r="24" fill="#8A5536" stroke="#fff" stroke-width="3"/><text x="' + bx + '" y="' + (by + 8) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">×' + c + '</text>';
+          b += '<circle cx="' + bx + '" cy="' + by + '" r="24" fill="#555555" stroke="#fff" stroke-width="3"/><text x="' + bx + '" y="' + (by + 8) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">×' + c + '</text>';
         }
       });
-      (v.ex || []).forEach(function (i) { ells([i]).forEach(function (e) { m += '<ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="' + e[2] + '" ry="' + e[3] + '" fill="url(#gf-h)" stroke="#1B3159" stroke-width="1.5" stroke-dasharray="5 4"/>'; }); });
+      (v.ex || []).forEach(function (i) { ells([i]).forEach(function (e) { m += '<ellipse cx="' + e[0] + '" cy="' + e[1] + '" rx="' + e[2] + '" ry="' + e[3] + '" fill="url(#gf-h)" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 4"/>'; }); });
       layer.innerHTML = m + b;
     }
     function draw() {

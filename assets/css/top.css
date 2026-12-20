@@ -349,9 +349,9 @@ a { transition: color .3s ease, border-color .3s ease, background-color .3s ease
 
 /* v33a26 */
 :root { --tan: #F7F4EE; }
-/* ボタン：ベタ #FDFDFD／押したとき #8791A0 */
+/* ボタン：ベタ #FDFDFD／押したとき #8a8a8a */
 .prod:not(.prod--tan) .btn { background: #FDFDFD; }
-.prod:not(.prod--tan) .btn:active, .prod:not(.prod--tan) .prod-hit:active ~ .prod-body .btn { border-color: #8791A0; background: #8791A0; color: #fff; }
+.prod:not(.prod--tan) .btn:active, .prod:not(.prod--tan) .prod-hit:active ~ .prod-body .btn { border-color: #8a8a8a; background: #8a8a8a; color: #fff; }
 /* トップ写真右下：野﨑さんへの透明ボタン */
 .tp-who { position: absolute; right: clamp(12px, 3vw, 32px); bottom: clamp(12px, 3vw, 28px); z-index: 2; display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; color: #fff; text-decoration: none; font: 700 12.5px/1.5 var(--jp); letter-spacing: 0.12em; text-shadow: 0 0 8px rgba(0, 0, 0, .55); border-bottom: 1px solid rgba(255, 255, 255, .7); transition: opacity .2s ease; }
 .tp-who small { display: block; font-weight: 400; font-size: 10.5px; letter-spacing: 0.14em; }
@@ -384,7 +384,7 @@ a { transition: color .3s ease, border-color .3s ease, background-color .3s ease
 .btn, .prod .btn, .prod:not(.prod--tan) .btn, .mk .maker-link { border-radius: 4px; }
 .btn:not(.btn-solid) { border-color: #a9adb3; background: #FDFDFD; color: var(--ink); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
 .btn:not(.btn-solid):hover, .btn:not(.btn-solid):focus-visible { border-color: #8e939b; background: #F0F1F3; color: var(--ink); }
-.btn:not(.btn-solid):active { border-color: #8791A0; background: #8791A0; color: #fff; }
+.btn:not(.btn-solid):active { border-color: #8a8a8a; background: #8a8a8a; color: #fff; }
 .prod--tan .btn:not(.btn-solid) { background: #fff; }
 .btn-solid { border-radius: 4px; }
 .head-shop { border-radius: 4px; }
@@ -554,7 +554,7 @@ h1, h2, h3 { text-wrap: balance; }
 .ote-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 4px; color: var(--ink); text-decoration: none; font: 500 15px/1.7 var(--jp); letter-spacing: 0.06em; }
 .ote-list a::after { content: "→"; color: #686b72; flex: none; }
 .ote-list a:hover, .ote-list a:focus-visible { background: #f4f5f6; }
-.ote-list a:active { background: #8791A0; color: #fff; }
+.ote-list a:active { background: #8a8a8a; color: #fff; }
 
 /* GALLERY：監修の一文（1行で。画面が狭いときは文字を小さくして収める） */
 .gal-lead { margin: 0 auto 10px; font: 500 clamp(12.5px, calc((100vw - 40px) / 26.5), 15px)/2 var(--jp); letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; }
@@ -605,7 +605,7 @@ h1, h2, h3 { text-wrap: balance; }
 }
 
 /* ===== 配色：下地にごく薄いグレー、差し色に呉須と錆 ===== */
-:root { --bg: #F8F8F7; --paper: #F0F0EE; --tan: #EFEFED; --gosu: #1B3159; --sabi: #8A5536; }
+:root { --bg: #F8F8F7; --paper: #F0F0EE; --tan: #EFEFED; --gosu: #111111; --sabi: #555555; }
 body { background: var(--bg); }
 .site-head { background: rgba(248, 248, 247, .96); }
 .fader { background: var(--bg); }
@@ -617,7 +617,7 @@ body { background: var(--bg); }
 .cmp-link a::after, .prod:not(.prod--tan) .btn::after { color: var(--sabi); }
 .btn-solid { background: var(--gosu); border-color: var(--gosu); color: #fff; }
 .btn-solid:hover, .btn-solid:focus-visible { background: #fff; border-color: var(--gosu); color: var(--gosu); }
-.btn-solid:active { background: #8791A0; border-color: #8791A0; color: #fff; }
+.btn-solid:active { background: #8a8a8a; border-color: #8a8a8a; color: #fff; }
 
 /* スマホのギャラリー：6つを一覧で（左に写真、右に番号・名前・価格）。押すと紹介ページへ */
 @media (max-width: 759px) {
@@ -656,7 +656,7 @@ body { background: var(--bg); }
 .tc-main .tc-sub:nth-child(2) { margin-top: 0.9em; }
 /* 右のボタン：ショップへ直通（呉須） */
 .story-fab { background: var(--gosu); }
-.story-fab:hover, .story-fab:focus-visible { background: #12223f; }
+.story-fab:hover, .story-fab:focus-visible { background: #000000; }
 
 /* ロゴの下：ストーリーと作り手へ、すぐ行けるように */
 .hero-jump { display: flex; justify-content: center; gap: clamp(28px, 8vw, 56px); margin-top: clamp(24px, 5vw, 36px); }
@@ -835,7 +835,7 @@ body { background: var(--bg); }
 .st-pause span::before { left: 14px; } .st-pause span::after { left: 20px; }
 .st-pause[aria-pressed="true"] span::before { left: 15px; width: 0; height: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--ink); }
 .st-pause[aria-pressed="true"] span::after { display: none; }
-.st-pause:hover { background: #F0F1F3; } .st-pause:active { background: #8791A0; }
+.st-pause:hover { background: #F0F1F3; } .st-pause:active { background: #8a8a8a; }
 @media (max-width: 759px) {
   .st { min-height: 560px; }
   .st-slide img { object-position: var(--op-sp, var(--op, 50% 50%)); }
@@ -856,7 +856,7 @@ body { background: var(--bg); }
 
 @media (max-width: 1119px) { .st-sub { display: none; } }
 .st-idx-t { white-space: nowrap; }
-.st-idx button[aria-current="true"] .st-line { background: rgba(138, 85, 54, .25); }
+.st-idx button[aria-current="true"] .st-line { background: rgba(85, 85, 85, .25); }
 .st { margin-top: 0; }
 .st-bar .st-en { font-family: var(--head); }
 
@@ -942,7 +942,7 @@ body { background: var(--bg); }
   .cx-vt { font-size: 15px; letter-spacing: 0.32em; color: var(--ink); }
 }
 /* 十字の線は呉須を薄めた網。入口の下の線は引かない */
-.cx { --cx-line: rgba(27, 49, 89, 0.25); }
+.cx { --cx-line: rgba(17, 17, 17, 0.25); }
 .cx-v, .cx-c, .cx-e { border-color: var(--cx-line); }
 .cx-sub { border-top: 0; }
 @media (max-width: 759px) {
@@ -1145,12 +1145,12 @@ body:has(.cx) .sn-track { border-bottom-color: transparent; }
 .cx-sub .tc-name { text-underline-offset: .35em; }
 .cx-sub .tc-makers a { text-decoration: underline; text-decoration-color: var(--sabi); text-decoration-thickness: 1px; text-underline-offset: .35em; }
 .cx-sub .tc-name::after, .cx-sub .tc-makers a::after { content: "↗"; display: inline-block; margin-left: .15em; font-size: .62em; vertical-align: .6em; color: var(--sabi); text-decoration: none; }
-/* STORY の帯：「ストーリーをはじめから見る」（ストーリーのページの最初へ）。ボタンの決まり：角丸4px・グレーの枠・ごく薄いベタ・押したとき #8791A0、矢印は錆 */
+/* STORY の帯：「ストーリーをはじめから見る」（ストーリーのページの最初へ）。ボタンの決まり：角丸4px・グレーの枠・ごく薄いベタ・押したとき #8a8a8a、矢印は錆 */
 .st-bar { grid-template-columns: auto minmax(0, 1fr) auto auto; }
 .st-start { display: inline-flex; align-items: center; justify-content: center; gap: .6em; height: 38px; padding: 0 16px; border: 1px solid #a9adb3; border-radius: 4px; background: #FDFDFD; color: var(--ink); text-decoration: none; font: 500 13px/1 var(--head); letter-spacing: 0.08em; white-space: nowrap; }
 .st-start::after { content: "→"; color: var(--sabi); }
 .st-start:hover, .st-start:focus-visible { background: #F0F1F3; }
-.st-start:active { background: #8791A0; color: #fff; }
+.st-start:active { background: #8a8a8a; color: #fff; }
 @media (max-width: 759px) {
   .st-bar { grid-template-columns: auto minmax(0, 1fr) auto; }
   .st-start { grid-column: 1 / -1; grid-row: 2; margin-top: 8px; width: 100%; height: 42px; font-size: 14px; }
@@ -1162,12 +1162,12 @@ body:has(.cx) .sn-track { border-bottom-color: transparent; }
 .st-l { display: block; white-space: nowrap; }
 .st-x + .st-x { margin-right: 1em; }
 .st-v { height: auto; }
-/* 入口のあと：控えめな2つの導線（ボタンの決まり：角丸4px・グレーの枠・ごく薄いベタ・押したとき #8791A0、矢印は錆） */
+/* 入口のあと：控えめな2つの導線（ボタンの決まり：角丸4px・グレーの枠・ごく薄いベタ・押したとき #8a8a8a、矢印は錆） */
 .fv-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 22px 0 0; }
 .fv-btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-width: 240px; height: 46px; padding: 0 20px; border: 1px solid #a9adb3; border-radius: 4px; background: #FDFDFD; color: var(--ink); text-decoration: none; font: 500 14px/1 var(--head); letter-spacing: 0.08em; }
 .fv-btn::after { content: "→"; color: var(--sabi); }
 .fv-btn:hover, .fv-btn:focus-visible { background: #F0F1F3; }
-.fv-btn:active { background: #8791A0; color: #fff; }
+.fv-btn:active { background: #8a8a8a; color: #fff; }
 @media (max-width: 759px) { .fv-cta { flex-direction: column; align-items: stretch; width: 100%; gap: 10px; } .fv-btn { min-width: 0; } }
 /* スマホの STORY：短冊が顔にかからないよう、例外として短冊の文字を小さく・詰める（文言は変えない）。写真は顔を短冊の反対側へ寄せる */
 @media (max-width: 759px) {
@@ -1264,8 +1264,8 @@ body:has(.cx) .sn-track { border-bottom-color: transparent; }
   html.fx-intro .cx::before { animation: fxLineV 1.1s cubic-bezier(.7, 0, .25, 1) .2s both, fxGosu 1.4s ease 2.4s both; }
   html.fx-intro .cx::after { animation: fxLineH 1.1s cubic-bezier(.7, 0, .25, 1) .95s both, fxSabi 1.4s ease 2.4s both; }
 }
-@keyframes fxGosu { from { background-color: #1B3159; } to { background-color: var(--cx-line); } }
-@keyframes fxSabi { from { background-color: #8A5536; } to { background-color: var(--cx-line); } }
+@keyframes fxGosu { from { background-color: #111111; } to { background-color: var(--cx-line); } }
+@keyframes fxSabi { from { background-color: #555555; } to { background-color: var(--cx-line); } }
 /* 季節の気配（雪・花びら）は写真の下（後ろ）に。写真にはかからず、まわりの白い地にだけ見える */
 .fx-air { z-index: 0; }
 .cx-pic { position: relative; z-index: 1; }
