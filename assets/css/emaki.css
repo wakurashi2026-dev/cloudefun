@@ -277,3 +277,41 @@ body{overflow-x:clip}
 .emaki-top #makers .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
 .emaki-top .pan:nth-child(3n+1){background:#fff}
 .emaki-top #gallery{background:#fff}
+
+/* ======== 第4弾：白とグレーの編集デザインに統一（Claude の判断） ======== */
+/* 入口：白地に巨大な「季」。写真は白黒から始まる */
+.emaki-top .hero{background:#fff}
+.emaki-top .ki{font-size:min(70vh,46vw)}
+.emaki-top .ki span{filter:grayscale(1) contrast(1.05)}
+.emaki-top .ki b{-webkit-text-stroke:1px rgba(0,0,0,.18)}
+.emaki-top .hero::before{content:"";position:absolute;left:clamp(16px,4vw,64px);right:clamp(16px,4vw,64px);top:132px;height:1px;background:rgba(0,0,0,.18)}
+.emaki-top .hero::after{content:"";position:absolute;left:50%;top:132px;bottom:46px;width:1px;background:rgba(0,0,0,.12)}
+@media(max-width:899px){.emaki-top .hero::after{display:none}.emaki-top .ki{font-size:min(66vw,36vh)}}
+.emaki-top .hero .catch{font-size:min(3.8vw,5.8vh,54px)}
+/* 絵巻：写真は白黒から、面に来ると色が現れる */
+.pan-fig img{filter:grayscale(1);transition:filter 1.4s ease .2s}
+.pan.in .pan-fig img{filter:none}
+.emaki:not(.is-h) .pan-fig img{filter:none}
+.emaki-top .pan .num{opacity:.16}
+.emaki-top .pan .tx{border-left:1px solid rgba(0,0,0,.3);padding-left:clamp(16px,2vw,28px)}
+.emaki-top .pan .no{font-size:14px;letter-spacing:.4em}
+/* 下の階層：黒をやめ、白とグレー */
+.gp-head{background:#E7E7E5;color:var(--ink)}
+.gp-head .num{-webkit-text-stroke-color:#000;opacity:.12}
+.gp-head .gp-no,.gp-head .gp-sub{color:#555}
+.gp-head .gp-title{color:var(--ink)}
+.gp-head .gp-sub::before{background:var(--ink)}
+.gp-hero{--bgc:#DEDEDC;color:var(--ink)}
+.gp-hero .gp-label{color:#555}.gp-hero .gp-h{color:var(--ink)}
+.gp-seasons{--bgc:#fff}
+.gp-buy{--bgc:#D2D2D0;color:var(--ink)}
+.gp-buy .gp-buy-h{color:#555}
+.gp-buy .gp-buy-name,.gp-buy .tile-price{color:var(--ink)}
+.gp-buy .btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gp-buy .btn:not(.btn-solid){background:#fff;color:var(--ink);border-color:var(--ink)}
+.gp-buy .gp-buy-acts .btn:not(.btn-solid)::after{color:var(--ink)}
+.gp-buy .btn:active{background:#8a8a8a;border-color:#8a8a8a;color:#fff}
+@media(prefers-reduced-motion:reduce){.pan-fig img{filter:none;transition:none}.emaki-top .ki span{filter:none}}
+.gp-head .num{font-size:min(54vh,40vw);right:6vw;bottom:-.06em;opacity:.16}
+.pan .num{font-size:min(64vh,46vw);right:3vw;bottom:-.08em}
+@media(max-width:759px){.emaki.is-h .pan .num{font-size:78vw;right:-.02em;bottom:-.1em}}

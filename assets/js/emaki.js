@@ -17,7 +17,7 @@
   if(head){addEventListener('scroll',hd,{passive:true});hd()}
   // 下の階層の頭：巨大な枠文字の番号
   var gh=document.querySelector('.gp-head .gp-no');
-  if(gh){var m=gh.textContent.match(/其の(.)/);if(m){var sp=document.createElement('span');sp.className='num';sp.setAttribute('aria-hidden','true');sp.textContent=m[1];gh.parentNode.insertBefore(sp,gh.parentNode.firstChild)}}
+  if(gh){var m=gh.textContent.match(/其の(.)/);if(m){var sp=document.createElement('span');sp.className='num';sp.setAttribute('aria-hidden','true');sp.textContent='一二三四五六'.indexOf(m[1])+1;gh.parentNode.insertBefore(sp,gh.parentNode.firstChild)}}
   // 絵巻：広い画面だけ、縦に送ると横に流れる
   var em=document.querySelector('[data-emaki]');if(!em)return;
   var track=em.querySelector('.track'),pans=[].slice.call(track.children),prog=em.querySelector('[data-prog]');
