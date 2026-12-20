@@ -4,62 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>和季づき｜有田焼と野﨑洋光からのコラボレーションギフト</title>
-<meta name="description" content="料理人・野﨑洋光が愛用している有田焼のうつわを、贈りものに。窯元・福泉窯のうつわを中心に、ご自分やお世話になった方の人生の季節を楽しむギフトに。">
+<meta name="description" content="料理人野﨑洋光と有田焼で贈る、日々のうつわ。有田焼の窯元・福泉窯とうつわ屋・川本治兵衛商店による、和に気づくコラボレーションギフト。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="和季づき">
 <meta property="og:title" content="和季づき｜有田焼と野﨑洋光からのコラボレーションギフト">
-<meta property="og:description" content="料理人・野﨑洋光が愛用している有田焼のうつわを、贈りものに。窯元・福泉窯のうつわを中心に、ご自分やお世話になった方の人生の季節を楽しむギフトに。">
+<meta property="og:description" content="料理人野﨑洋光と有田焼で贈る、日々のうつわ。有田焼の窯元・福泉窯とうつわ屋・川本治兵衛商店による、和に気づくコラボレーションギフト。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/css/top.css?v=15">
-<link rel="stylesheet" href="assets/css/numa.css?v=13">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Zen+Old+Mincho:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="assets/css/top.css?v=57">
+<link rel="stylesheet" href="assets/css/emaki.css?v=1">
+<link rel="stylesheet" href="assets/css/a11y.css?v=2">
+<link rel="expect" href="#gallery" blocking="render">
+<script>/* ページをまたいで写真がつながる：押した写真（戻ってきたときはその写真）だけに名前を付ける */
+(function(){function set(u){var m=u&&String(u).match(/gallery\/(\w+)\/index\.html/);if(!m)return null;var i=document.querySelector('img[data-vt="g-'+m[1]+'"]');if(i)i.style.viewTransitionName='g-'+m[1];return i;}
+addEventListener('pageswap',function(e){if(e.viewTransition&&e.activation&&e.activation.entry)set(e.activation.entry.url);});
+addEventListener('pagereveal',function(e){var a=window.navigation&&navigation.activation;if(!e.viewTransition||!a||!a.from)return;var i=set(a.from.url);if(i)e.viewTransition.finished.then(function(){i.style.viewTransitionName='';});});})();</script>
+<script>try{if(!sessionStorage.getItem("fx-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("fx-intro")}catch(e){}</script>
 </head>
-<body class="numa">
-<a class="n-skip" href="#gallery">しつらえへ</a>
-<header class="m-head">
-  <div class="m-head-row">
-    <nav class="m-nav" aria-label="このページの中"><a href="#story">STORY</a><a href="#gallery">GALLERY</a><a href="#gift">GIFT</a><a href="#makers">MAKERS</a></nav>
-    <p class="m-hq"><span class="nw">食の原点は</span><span class="nw m-hq-2">家庭料理。</span></p>
-    <a class="m-logo" href="index.html" aria-label="和季づき トップへ"><img src="assets/img/logo.webp" alt="和季づき" width="1280" height="480"></a>
-    <a class="m-shop" href="https://jihyoue.base.shop/" target="_blank" rel="noopener">SHOP<span aria-hidden="true"> ↗</span></a>
+<body class="emaki-top">
+<header class="site-head">
+  <div class="head-row">
+    <p class="head-q"><span class="nw">食の原点は</span><span class="nw head-q-2">家庭料理。</span></p>
+    <a class="head-logo" href="index.html" aria-label="和季づき トップへ"><img src="assets/img/logo.webp" alt="和季づき" width="1280" height="480"></a>
+    <a class="head-shop" href="https://jihyoue.base.shop/" target="_blank" rel="noopener">SHOP<span aria-hidden="true"> ↗</span></a>
   </div>
+  <nav class="sn" aria-label="ページ内の移動">
+    <div class="sn-track" data-scrollnav>
+      <div class="sn-inner">
+        <ul>
+          <li><a href="#gallery">GALLERY</a></li>
+          <li><a href="#gift">GIFT</a></li>
+          <li><a href="#story-cta">STORY</a></li>
+          <li><a href="#makers">MAKERS</a></li>
+        </ul>
+        <span class="sn-bar" aria-hidden="true"></span>
+      </div>
+    </div>
+  </nav>
 </header>
 
 <main>
-<!-- 入口：左に一言とキャッチ、右にトップ写真（雑誌のように、文字と写真を分けて置く） -->
-<section class="m-top" aria-label="和季づき">
-  <figure class="m-top-pic">
-    <img src="assets/img/top-main-1920.webp?v=lv" srcset="assets/img/top-main-1280.webp?v=lv 1280w, assets/img/top-main-1920.webp?v=lv 1920w, assets/img/top-main-2353.webp 2353w" sizes="100vw" alt="料理人 野﨑洋光さんと、有田焼のうつわ" width="2353" height="1568" fetchpriority="high">
-  </figure>
-  <div class="m-top-band">
-    <h1 class="m-top-c1">季節は、いつもの食卓にあった</h1>
-    <div class="m-top-r">
-      <p class="m-top-b"><span class="m-top-l"><span class="nw"><a class="m-name" href="makers/nozaki/index.html">料理人野﨑洋光</a>と有田焼で贈る、</span><span class="nw">日々のうつわ</span></span><span class="m-top-l"><span class="nw">和に気づく、</span><span class="nw">コラボレーションギフト</span></span></p>
-      <p class="m-makers"><span class="nw"><a href="makers/fukusen/index.html">有田焼の窯元・福泉窯</a>／</span><span class="nw"><a href="makers/kawamoto/index.html">うつわ屋・川本治兵衛商店</a></span></p>
-    </div>
+<section class="hero" id="top" aria-label="和季づき">
+  <div class="ki" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><b>季</b></div>
+  <div class="copy">
+    <h1 class="catch"><span>季節は、</span><span>いつもの食卓にあった</span></h1>
+    <p class="sub"><span class="sub-l"><a class="tc-name" href="makers/nozaki/index.html">料理人野﨑洋光</a>と</span><span class="sub-l">有田焼で贈る、</span><span class="sub-l">日々のうつわ</span><span class="sub-l sub-l2">和に気づく、</span><span class="sub-l">コラボレーションギフト</span></p>
   </div>
+  <span class="scrollhint" aria-hidden="true"></span>
+  <div class="band" aria-hidden="true"><div data-band></div></div>
 </section>
 
-<section class="st" id="story" aria-label="STORY　和にきづくブランド「和季づき」">
+<section class="cx-sub" aria-label="和季づきについて">
+  <p class="tc-makers"><span class="mk-lead">料亭や旅館・ホテルに選ばれる</span><span class="nw"><a href="makers/fukusen/index.html">有田焼の窯元・福泉窯</a>／</span><span class="nw"><a href="makers/kawamoto/index.html">うつわ屋・川本治兵衛商店</a></span></p>
+  <p class="kz" data-kz><img src="assets/img/sb-winter-640.webp" alt="" width="640" height="493" data-kz-img><span class="kz-t" data-kz-t>今は冬、小雪　12月7日から大雪</span></p>
+  <p class="fv-cta"><a class="fv-btn" href="story/index.html">ブランドのストーリーを読む</a></p>
+</section>
+
+<section class="sec" id="gallery">
+  <div class="col col-wide">
+    <header class="sec-head"><h2 class="sec-en">GALLERY</h2><p class="sec-sub">うつわとしつらえ</p></header>
+    <div class="gal-note">
+      <p class="gal-lead">全て季づきの料理人・野﨑洋光監修・厳選のものです。</p>
+      <p class="gal-after"><span class="nb">「和」「季づき」を、</span><span class="nb">貴方の暮らしにご提案します。</span><span class="nb">お手元の食器からでも</span><span class="nb">お試しください。</span></p>
+    </div>
+    <p class="gal-price"><a class="btn" href="gallery/index.html">価格から比べる</a></p>
+  </div>
+  <div class="emaki" data-emaki><div class="pin"><div class="track">
+      <article class="pan" aria-label="其の一">
+        <span class="num" aria-hidden="true">一</span>
+        <a class="pan-fig" href="gallery/dashi/index.html#product" aria-label="このしつらえを詳しく見る"><picture><source media="(max-width: 759px)" srcset="assets/img/gallery-01-sq.webp" width="1080" height="640"><img data-vt="g-dashi" src="assets/img/gallery-01.webp" srcset="assets/img/gallery-01-720.webp 720w, assets/img/gallery-01.webp 1440w" sizes="(max-width: 759px) 45vw, 50vw" alt="だしポットme:とのしつらえ" width="1440" height="960" loading="lazy"></picture></a>
+        <div class="tx"><p class="no">其の一</p><h3 class="nm"><span class="nw">だしポットme:</span><span class="nw">とのしつらえ</span></h3><p class="sb">出汁に和む</p><p class="ds">出汁がとれるのを待つあいだ、<span class="nw">今日はなににしましょうか。</span><br>お吸い物、温かいおひたし、出汁茶漬け……。<br>出汁を囲んで迷う、ちいさな贅沢の食卓。</p><p class="st-set"><b>4点セット</b><span>だしポットme:・たなごころ・手のひら椀／むかえ蓋・はし千代口</span></p><p class="tile-price">30,250円<small>（税込）</small></p><a class="btn pan-btn" href="gallery/dashi/index.html#product">このしつらえを詳しく見る</a></div>
+      </article>
+      <article class="pan" aria-label="其の二">
+        <span class="num" aria-hidden="true">二</span>
+        <a class="pan-fig" href="gallery/takujo/index.html#product" aria-label="このしつらえを詳しく見る"><img data-vt="g-takujo" src="assets/img/gallery-02.webp" srcset="assets/img/gallery-02-720.webp 720w, assets/img/gallery-02.webp 1440w" sizes="(max-width: 759px) 45vw, 50vw" alt="ふくせん窯とのしつらえ" width="1440" height="960" loading="lazy"></a>
+        <div class="tx"><p class="no">其の二</p><h3 class="nm"><span class="nw">ふくせん窯</span><span class="nw">とのしつらえ</span></h3><p class="sb">火を囲む和やかさ</p><p class="ds">小さな火をともしたら、<span class="nw">今夜はなにをのせましょうか。</span><br>ひとり分の小鍋、蒸し物、熱々のグラタン……。<br>火を囲んでほっとする、自由な食卓。</p><p class="st-set"><b>9点セット</b><span>ふくせん窯・ご飯鍋・蒸し鍋・グラタン鍋 ほか</span></p><p class="tile-price">27,500円<small>（税込）</small></p><a class="btn pan-btn" href="gallery/takujo/index.html#product">このしつらえを詳しく見る</a></div>
+      </article>
+      <article class="pan" aria-label="其の三">
+        <span class="num" aria-hidden="true">三</span>
+        <a class="pan-fig" href="gallery/nabe/index.html#product" aria-label="このしつらえを詳しく見る"><img data-vt="g-nabe" src="assets/img/gallery-03.webp" srcset="assets/img/gallery-03-720.webp 720w, assets/img/gallery-03.webp 1440w" sizes="(max-width: 759px) 45vw, 50vw" alt="なんでん鍋とのしつらえ" width="1440" height="960" loading="lazy"></a>
+        <div class="tx"><p class="no">其の三</p><h3 class="nm"><span class="nw">なんでん鍋</span><span class="nw">とのしつらえ</span></h3><p class="sb">鍋日和</p><p class="ds">鍋をそのまま食卓へ。<span class="nw">今日はなにを炊きましょうか。</span><br>炊きたてのご飯、寄せ鍋、ことこと煮魚……。<br>煮えるのを待つ時間まで、ごちそうの食卓。</p><p class="st-set"><b>4点セット</b><span>なんでん鍋・日ごろ鉢・レンゲ・はし千代口</span></p><p class="tile-price">22,550円<small>（税込）</small></p><a class="btn pan-btn" href="gallery/nabe/index.html#product">このしつらえを詳しく見る</a></div>
+      </article>
+      <article class="pan" aria-label="其の四">
+        <span class="num" aria-hidden="true">四</span>
+        <a class="pan-fig" href="gallery/mushiki/index.html#product" aria-label="このしつらえを詳しく見る"><img data-vt="g-mushiki" src="assets/img/gallery-04.webp" srcset="assets/img/gallery-04-720.webp 720w, assets/img/gallery-04.webp 1440w" sizes="(max-width: 759px) 45vw, 50vw" alt="彩づけ鉢とのしつらえ" width="1440" height="960" loading="lazy"></a>
+        <div class="tx"><p class="no">其の四</p><h3 class="nm"><span class="nw">彩づけ鉢</span><span class="nw">とのしつらえ</span></h3><p class="sb">旬を和える</p><p class="ds">旬の野菜を浅く漬けたら、<span class="nw">なにと合わせましょうか。</span><br>出汁をかけて、鍋に添えて、そのままつまんで……。<br>彩りに心はずむ、身体がよろこぶ食卓。</p><p class="st-set"><b>6点セット</b><span>彩づけ鉢・だしポットme:・たなごころ・手のひら椀／むかえ蓋 ほか</span></p><p class="tile-price">48,950円<small>（税込）</small></p><a class="btn pan-btn" href="gallery/mushiki/index.html#product">このしつらえを詳しく見る</a></div>
+      </article>
+      <article class="pan" aria-label="其の五">
+        <span class="num" aria-hidden="true">五</span>
+        <a class="pan-fig" href="gallery/sushi/index.html#product" aria-label="このしつらえを詳しく見る"><img data-vt="g-sushi" src="assets/img/gallery-05.webp" srcset="assets/img/gallery-05-720.webp 720w, assets/img/gallery-05.webp 1440w" sizes="(max-width: 759px) 45vw, 50vw" alt="寿司千代口・まがたま千代口とのしつらえ" width="1440" height="960" loading="lazy"></a>
+        <div class="tx"><p class="no">其の五</p><h3 class="nm"><span class="nw">寿司千代口・</span><span class="nw">まがたま千代口</span><span class="nw">とのしつらえ</span></h3><p class="sb">小皿の和音</p><p class="ds">丘と海のある、小さな千代口。<span class="nw">なにをのせましょうか。</span><br>柚子胡椒、塩とオリーブオイル、いつもの醤油……。<br>ひと皿のわきで迷う、遊びごころの食卓。</p><p class="st-set"><b>5点セット</b><span>寿司千代口・まがたま千代口（大・小・特小）・はし千代口</span></p><p class="tile-price">20,350円<small>（税込）</small></p><a class="btn pan-btn" href="gallery/sushi/index.html#product">このしつらえを詳しく見る</a></div>
+      </article>
+      <article class="pan" aria-label="其の六">
+        <span class="num" aria-hidden="true">六</span>
+        <a class="pan-fig" href="gallery/mukozuke/index.html#product" aria-label="このしつらえを詳しく見る"><img data-vt="g-mukozuke" src="assets/img/gallery-06.webp" srcset="assets/img/gallery-06-720.webp 720w, assets/img/gallery-06.webp 1440w" sizes="(max-width: 759px) 45vw, 50vw" alt="花菱鉢とのしつらえ" width="1440" height="960" loading="lazy"></a>
+        <div class="tx"><p class="no">其の六</p><h3 class="nm"><span class="nw">花菱鉢</span><span class="nw">とのしつらえ</span></h3><p class="sb">和をもってもてなす</p><p class="ds">グラタンが焼けるのを待つあいだ、<span class="nw">もう一品はなににしましょうか。</span><br>蒸し物、和え物、旬のお造り……。<br>和と洋が並んで迷う、にぎやかな食卓。</p><p class="st-set"><b>10点セット</b><span>花菱鉢・グラタン鍋・蒸し鍋・ふくせん窯 ほか</span></p><p class="tile-price">40,975円<small>（税込）</small></p><a class="btn pan-btn" href="gallery/mukozuke/index.html#product">このしつらえを詳しく見る</a></div>
+      </article>
+    </div><div class="prog" data-prog aria-hidden="true"></div></div></div>
+    <div class="tan"><div class="prod-body"><p class="prod-no">単品販売</p><h3 class="prod-title"><span class="nw">お取り替え・</span><span class="nw">買い足し</span></h3><p class="prod-text">割れてしまったときのために、うつわを1点から承ります。</p><a class="btn" href="gallery/tanpin/index.html">単品でのご購入について</a></div></div>
+    
+</section>
+<section class="sec" id="gift">
+  <div class="col col-mid gift">
+    <header class="sec-head"><h2 class="sec-en">GIFT</h2><p class="sec-sub">贈りものとして</p></header>
+    <div class="tile-ph" role="img" aria-label="写真（ギフトの箱）：準備中"><span>写真（ギフトの箱）</span></div>
+    <p>商品そのものの魅力を大切に、余計な飾りを加えない、シンプルなパッケージでお届けします。</p>
+    <p>ロゴと一言を記した封印シールで、箱を閉じてお届けします。</p>
+    <p>QRコードから公式サイトへ。お贈りしたあとも、作り手の想いに触れていただけます。</p>
+    <a class="btn" href="gallery/index.html">六つのしつらえから選ぶ</a>
+  </div>
+</section>
+<section class="st" id="story-cta" aria-label="STORY　和にきづくブランド「和季づき」">
   <div class="st-stage" data-st>
-    <a class="st-slide" href="story/index.html#deai" data-side="left" style="--op:62% 50%;--op-sp:64% 50%">
+    <a class="st-slide" href="story/index.html#deai" data-side="left" style="--op:62% 50%;--op-sp:59% 50%">
       <img src="assets/img/st-0302-1280.webp?v=lv" srcset="assets/img/st-0302-1280.webp?v=lv 1280w, assets/img/st-0302-2353.webp 2353w" sizes="100vw" alt="厨房に立つ料理人 野﨑洋光さん" width="2353" height="1568">
-      <span class="st-plate"><span class="st-no">01 / 04</span><span class="st-v"><span class="st-t">出会い</span><span class="st-x">そんな折、川本治兵衛商店の川本は、できて間もない「分とく山」に、新規開拓の飛び込み営業で受け入れられ、お付き合いが始まります。</span></span><span class="st-more">ストーリーを読む</span></span>
+      <span class="st-plate"><span class="st-no">01 / 04</span><span class="st-v"><span class="st-t">出会い</span><span class="st-x"><span class="st-l">そんな折、</span><span class="st-l">川本治兵衛商店の川本は、</span><span class="st-l">できて間もない「分とく山」に、</span><span class="st-l">新規開拓の飛び込み営業で</span><span class="st-l">受け入れられ、</span><span class="st-l">お付き合いが始まります。</span></span></span><span class="st-more">ストーリーを読む</span></span>
     </a>
     <a class="st-slide" href="story/index.html#tsunagari" data-side="right" style="--op:45% 60%;--op-sp:40% 50%">
       <img src="assets/img/st-0382-1280.webp" srcset="assets/img/st-0382-1280.webp 1280w, assets/img/st-0382-2400.webp 2400w" sizes="100vw" alt="食卓に並んだ有田焼のうつわ" width="2400" height="1600" fetchpriority="low">
-      <span class="st-plate"><span class="st-no">02 / 04</span><span class="st-v"><span class="st-t">三者のつながり</span><span class="st-x">お互いを理解し、認め合い、仕事として誇りを持ったこの関係は、もう半世紀にも届きそうです。</span></span><span class="st-more">ストーリーを読む</span></span>
+      <span class="st-plate"><span class="st-no">02 / 04</span><span class="st-v"><span class="st-t">三者のつながり</span><span class="st-x"><span class="st-l">お互いを理解し、</span><span class="st-l">認め合い、</span><span class="st-l">仕事として誇りを持った</span><span class="st-l">この関係は、</span><span class="st-l">もう半世紀にも</span><span class="st-l">届きそうです。</span></span></span><span class="st-more">ストーリーを読む</span></span>
     </a>
-    <a class="st-slide" href="story/index.html#dashipot" data-side="left" style="--op:62% 45%;--op-sp:66% 50%">
+    <a class="st-slide" href="story/index.html#dashipot" data-side="left" style="--op:62% 45%;--op-sp:51% 50%">
       <img src="assets/img/st-0487-1280.webp" srcset="assets/img/st-0487-1280.webp 1280w, assets/img/st-0487-2400.webp 2400w" sizes="100vw" alt="だしポットme:でだしを注ぐ" width="2400" height="1600" fetchpriority="low">
-      <span class="st-plate"><span class="st-no">03 / 04</span><span class="st-v"><span class="st-t">だしポットの誕生</span><span class="st-x">「これだ」と野﨑は思いました。</span><span class="st-x">約<span class="tcy">1</span>分で、雑味のないだしがとれる「だしポット」の誕生です。</span></span><span class="st-more">ストーリーを読む</span></span>
+      <span class="st-plate"><span class="st-no">03 / 04</span><span class="st-v"><span class="st-t">だしポットの誕生</span><span class="st-x"><span class="st-l">「これだ」と</span><span class="st-l">野﨑は思いました。</span></span><span class="st-x"><span class="st-l">約<span class="tcy">1</span>分で、</span><span class="st-l">雑味のないだしがとれる</span><span class="st-l">「だしポット」の誕生です。</span></span></span><span class="st-more">ストーリーを読む</span></span>
     </a>
-    <a class="st-slide" href="story/index.html#wakizuki" data-side="left" style="--op:66% 45%;--op-sp:72% 50%">
+    <a class="st-slide" href="story/index.html#wakizuki" data-side="left" style="--op:66% 45%;--op-sp:65% 50%">
       <img src="assets/img/st-0529-1280.webp" srcset="assets/img/st-0529-1280.webp 1280w, assets/img/st-0529-2400.webp 2400w" sizes="100vw" alt="うつわを手にとる" width="2400" height="1600" fetchpriority="low">
-      <span class="st-plate"><span class="st-no">04 / 04</span><span class="st-v"><span class="st-t">和季づきへ</span><span class="st-x">私たちだからできるギフトにしたいという想いに福泉窯も野﨑洋光も応えてくれ、佐賀県有田に再び集まりました。</span></span><span class="st-more">ストーリーを読む</span></span>
+      <span class="st-plate"><span class="st-no">04 / 04</span><span class="st-v"><span class="st-t">和季づきへ</span><span class="st-x"><span class="st-l">私たちだからできる</span><span class="st-l">ギフトにしたいという想いに</span><span class="st-l">福泉窯も野﨑洋光も</span><span class="st-l">応えてくれ、</span><span class="st-l">佐賀県有田に</span><span class="st-l">再び集まりました。</span></span></span><span class="st-more">ストーリーを読む</span></span>
     </a>
   </div>
   <div class="st-bar">
@@ -70,172 +143,55 @@
       <li><button type="button" data-go="2"><span class="st-line"><i></i></span><span class="st-idx-no">03</span><span class="st-idx-t">だしポットの誕生</span></button></li>
       <li><button type="button" data-go="3"><span class="st-line"><i></i></span><span class="st-idx-no">04</span><span class="st-idx-t">和季づきへ</span></button></li>
     </ol>
+    <a class="st-start" href="story/index.html">ストーリーをはじめから見る</a>
     <button class="st-pause" type="button" aria-pressed="false" aria-label="自動で切り替えるのを止める"><span aria-hidden="true"></span></button>
   </div>
 </section>
-
-
-<!-- 目次：六つのしつらえ。押すと、その食卓へ -->
-<section class="m-gallery" id="gallery" aria-labelledby="gallery-h">
-  <header class="sec-head"><h2 class="sec-en" id="gallery-h">GALLERY</h2><p class="sec-sub">うつわとしつらえ</p></header>
-  <ol class="m-idx"><li><a href="#s1"><span class="m-idx-no">一</span><span class="m-idx-name">だしポットme:</span></a></li><li><a href="#s2"><span class="m-idx-no">二</span><span class="m-idx-name">アルミコンロ</span></a></li><li><a href="#s3"><span class="m-idx-no">三</span><span class="m-idx-name">なんでん鍋</span></a></li><li><a href="#s4"><span class="m-idx-no">四</span><span class="m-idx-name">彩づけ鉢</span></a></li><li><a href="#s5"><span class="m-idx-no">五</span><span class="m-idx-name">寿司千代口</span></a></li><li><a href="#s6"><span class="m-idx-no">六</span><span class="m-idx-name">菱輪花向付</span></a></li></ol>
-
-  <section class="m-set" id="s1" aria-labelledby="s1-h">
-    <div class="m-set-img"><img src="assets/img/top-dashi.webp" alt="だしポットme:で出汁を注ぐ、料理人 野﨑洋光さん" width="1600" height="1200" loading="lazy"></div>
-    <div class="m-set-body">
-      <p class="m-set-no">其の一</p>
-      <h3 class="m-set-name" id="s1-h"><span class="nw">だしポットme:</span><span class="nw">とのしつらえ</span></h3>
-      <p class="m-set-sub">出汁で愉しむ季づき</p>
-      <p class="m-set-text">出汁を囲んで迷う、ちいさな贅沢の食卓。</p>
-      <div class="m-set-foot">
-        <img class="m-set-prod" src="assets/img/gallery-01-s.webp" alt="" width="480" height="320" loading="lazy" aria-hidden="true">
-        <div class="m-set-go">
-          <p class="m-set-count"><span class="nw">このしつらえのうつわ</span>　<b>4点セット</b></p>
-          <a class="m-more" href="gallery/dashi/index.html">このしつらえを見る</a>
-          <p class="m-set-hint">うつわの中身・大きさ・お手入れ、ご購入はこちらから</p>
-        </div>
+<section class="sec" id="makers">
+  <div class="col col-wide">
+    <span class="anchor" id="concept"></span>
+    <header class="sec-head"><h2 class="sec-en">MAKERS</h2><p class="sec-sub">ともに歩んできたからこそのご提案</p></header>
+    <ul class="makers">
+      <li class="maker">
+        <div class="maker-img"><img src="assets/img/fukusen-logo.png" alt="福泉窯" width="209" height="65" loading="lazy"></div>
+        <p class="maker-tag">有田焼の窯元　佐賀県有田町</p>
+        <h3 class="maker-name">福泉窯</h3>
+        <p class="maker-text">料理人の知恵を取り入れた、暮らしの器づくり。</p>
+        <a class="btn" href="makers/fukusen/index.html">作り手の想いを知る</a>
+      </li>
+      <li class="maker">
+        <div class="maker-img"><img src="assets/img/kawamoto-logo.png" alt="うつわ屋 治兵衛 Porcelain Jihyoue" width="600" height="280" loading="lazy"></div>
+        <p class="maker-tag">うつわ屋　デザインと販路</p>
+        <h3 class="maker-name">川本治兵衛商店</h3>
+        <p class="maker-text">うつわを、暮らしの中へ届ける。</p>
+        <a class="btn" href="makers/kawamoto/index.html">作り手の想いを知る</a>
+      </li>
+      <li class="maker">
+        <div class="maker-img maker-img--photo"><img src="assets/img/nozaki-0720.webp" alt="料理人 野﨑洋光さん" width="1200" height="1200" loading="lazy"></div>
+        <p class="maker-tag">料理人　元「分とく山」総料理長</p>
+        <h3 class="maker-name">野﨑洋光</h3>
+        <p class="maker-text">料理人五十年の経験を、家庭の台所へ。</p>
+        <a class="btn" href="makers/nozaki/index.html">作り手の想いを知る</a>
+      </li>
+    </ul>
+    <div class="mk-concept">
+      <h3 class="sec-title concept-lead">有田焼と料理人から贈る、自由な「和」の方程式。</h3>
+      <div class="concept-lines">
+        <p><span class="nb">こまめな手間を表現できる</span><span class="nb">本物のうつわたちです。</span></p>
+        <p><span class="nb">今の暮らしの中にも</span><span class="nb">和を思い出す瞬間を届けます。</span></p>
+        <p class="concept-guide"><span class="nb">和の季節の気づき　和季づき</span><span class="nb">をご案内します。</span></p>
       </div>
     </div>
-  </section>
-  <section class="m-set m-set--r" id="s2" aria-labelledby="s2-h">
-    <div class="m-set-img"><img src="assets/img/top-takujo.webp" alt="アルミコンロの小鍋を手に、ひと口をとる料理人 野﨑洋光さん" width="1600" height="1200" loading="lazy"></div>
-    <div class="m-set-body">
-      <p class="m-set-no">其の二</p>
-      <h3 class="m-set-name" id="s2-h"><span class="nw">アルミコンロ</span><span class="nw">とのしつらえ</span></h3>
-      <p class="m-set-sub">自由を愉しむ季づき</p>
-      <p class="m-set-text">火を囲んでほっとする、自由な食卓。</p>
-      <div class="m-set-foot">
-        <img class="m-set-prod" src="assets/img/gallery-02-s.webp" alt="" width="480" height="320" loading="lazy" aria-hidden="true">
-        <div class="m-set-go">
-          <p class="m-set-count"><span class="nw">このしつらえのうつわ</span>　<b>10点セット</b></p>
-          <a class="m-more" href="gallery/takujo/index.html">このしつらえを見る</a>
-          <p class="m-set-hint">うつわの中身・大きさ・お手入れ、ご購入はこちらから</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="m-set" id="s3" aria-labelledby="s3-h">
-    <div class="m-set-img"><img src="assets/img/top-nabe.webp" alt="なんでん鍋の炉ばたで、小皿に取り分ける手元" width="1600" height="1200" loading="lazy"></div>
-    <div class="m-set-body">
-      <p class="m-set-no">其の三</p>
-      <h3 class="m-set-name" id="s3-h"><span class="nw">なんでん鍋</span><span class="nw">とのしつらえ</span></h3>
-      <p class="m-set-sub">時間を見る季づき</p>
-      <p class="m-set-text">煮えるのを待つ時間まで、ごちそうの食卓。</p>
-      <div class="m-set-foot">
-        <img class="m-set-prod" src="assets/img/gallery-03-s.webp" alt="" width="480" height="320" loading="lazy" aria-hidden="true">
-        <div class="m-set-go">
-          <p class="m-set-count"><span class="nw">このしつらえのうつわ</span>　<b>6点セット</b></p>
-          <a class="m-more" href="gallery/nabe/index.html">このしつらえを見る</a>
-          <p class="m-set-hint">うつわの中身・大きさ・お手入れ、ご購入はこちらから</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="m-set m-set--r" id="s4" aria-labelledby="s4-h">
-    <div class="m-set-img"><img src="assets/img/top-mushiki.webp" alt="だしポットme:に削り節を入れる、料理人 野﨑洋光さんの手元" width="1600" height="1200" loading="lazy"></div>
-    <div class="m-set-body">
-      <p class="m-set-no">其の四</p>
-      <h3 class="m-set-name" id="s4-h"><span class="nw">彩づけ鉢</span><span class="nw">とのしつらえ</span></h3>
-      <p class="m-set-sub">身体が喜ぶ季づき</p>
-      <p class="m-set-text">彩りに心はずむ、身体がよろこぶ食卓。</p>
-      <div class="m-set-foot">
-        <img class="m-set-prod" src="assets/img/gallery-04-s.webp" alt="" width="480" height="320" loading="lazy" aria-hidden="true">
-        <div class="m-set-go">
-          <p class="m-set-count"><span class="nw">このしつらえのうつわ</span>　<b>7点セット</b></p>
-          <a class="m-more" href="gallery/mushiki/index.html">このしつらえを見る</a>
-          <p class="m-set-hint">うつわの中身・大きさ・お手入れ、ご購入はこちらから</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="m-set" id="s5" aria-labelledby="s5-h">
-    <div class="m-set-img"><img src="assets/img/top-sushi.webp" alt="千代口を手に、季節のあしらいを箸でつまむ料理人 野﨑洋光さん" width="1600" height="1200" loading="lazy"></div>
-    <div class="m-set-body">
-      <p class="m-set-no">其の五</p>
-      <h3 class="m-set-name" id="s5-h"><span class="nw">寿司千代口・</span><span class="nw">オイル千代口</span><span class="nw">とのしつらえ</span></h3>
-      <p class="m-set-sub">あしらいで愉しむ季づき</p>
-      <p class="m-set-text">ひと皿のわきで迷う、遊びごころの食卓。</p>
-      <div class="m-set-foot">
-        <img class="m-set-prod" src="assets/img/gallery-05-s.webp" alt="" width="480" height="320" loading="lazy" aria-hidden="true">
-        <div class="m-set-go">
-          <p class="m-set-count"><span class="nw">このしつらえのうつわ</span>　<b>5点セット</b></p>
-          <a class="m-more" href="gallery/sushi/index.html">このしつらえを見る</a>
-          <p class="m-set-hint">うつわの中身・大きさ・お手入れ、ご購入はこちらから</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="m-set m-set--r" id="s6" aria-labelledby="s6-h">
-    <div class="m-set-img"><img src="assets/img/top-mukozuke.webp" alt="コンロにかけたうつわから湯気が立ち、蓋を開けて取り分ける料理人 野﨑洋光さん" width="1600" height="1200" loading="lazy"></div>
-    <div class="m-set-body">
-      <p class="m-set-no">其の六</p>
-      <h3 class="m-set-name" id="s6-h"><span class="nw">菱輪花向付</span><span class="nw">とのしつらえ</span></h3>
-      <p class="m-set-sub">もてなしを愉しむ季づき</p>
-      <p class="m-set-text">和と洋が並んで迷う、にぎやかな食卓。</p>
-      <div class="m-set-foot">
-        <img class="m-set-prod" src="assets/img/gallery-06-s.webp" alt="" width="480" height="320" loading="lazy" aria-hidden="true">
-        <div class="m-set-go">
-          <p class="m-set-count"><span class="nw">このしつらえのうつわ</span>　<b>9点セット</b></p>
-          <a class="m-more" href="gallery/mukozuke/index.html">このしつらえを見る</a>
-          <p class="m-set-hint">うつわの中身・大きさ・お手入れ、ご購入はこちらから</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</section>
-
-<section class="n-sec n-gift" id="gift">
-  <header class="sec-head"><h2 class="sec-en">GIFT</h2><p class="sec-sub">贈りものとして</p></header>
-  <div class="n-text">
-    <p>商品そのものの魅力を大切に、余計な飾りを加えない、シンプルなパッケージでお届けします。</p>
-    <p>ロゴと一言を記した封印シールで、箱を閉じてお届けします。</p>
-    <p>QRコードから公式サイトへ。お贈りしたあとも、作り手の想いに触れていただけます。</p>
   </div>
-  <div class="n-gift-go">
-    <a class="btn btn-solid" href="https://jihyoue.base.shop/" target="_blank" rel="noopener">ショップで購入する</a>
-    <p class="n-note">ショップは、別のページで開きます。</p>
-  </div>
-</section>
-
-
-<section class="n-sec n-makers" id="makers">
-  <header class="sec-head"><h2 class="sec-en">MAKERS</h2><p class="sec-sub">ともに歩んできたからこそのご提案</p></header>
-  <ul class="n-trio">
-    <li><a href="makers/nozaki/index.html"><span class="n-trio-tag">料理人　元<span class="nw">「分とく山」</span>総料理長</span><span class="n-trio-name">野﨑洋光</span><span class="n-trio-line">料理人五十年の経験を、家庭の台所へ。</span></a></li>
-    <li><a href="makers/fukusen/index.html"><span class="n-trio-tag">有田焼の窯元　佐賀県有田町</span><span class="n-trio-name">福泉窯</span><span class="n-trio-line">料理人の知恵を取り入れた、暮らしの器づくり。</span></a></li>
-    <li><a href="makers/kawamoto/index.html"><span class="n-trio-tag">うつわ屋　デザインと販路</span><span class="n-trio-name">川本治兵衛商店</span><span class="n-trio-line">うつわを、暮らしの中へ届ける。</span></a></li>
-  </ul>
-  <div class="n-concept">
-    <h3 class="n-concept-lead">有田焼と料理人から贈る、<span class="nw">自由な「和」の方程式。</span></h3>
-    <p><span class="nw">こまめな手間を表現できる</span><span class="nw">本物のうつわたちです。</span></p>
-    <p><span class="nw">今の暮らしの中にも</span><span class="nw">和を思い出す瞬間を届けます。</span></p>
-    <p><span class="nw">和の季節の気付き　和季づき</span><span class="nw">をご案内します。</span></p>
-  </div>
-</section>
-
-<section class="n-sec n-next" id="next">
-  <header class="sec-head"><h2 class="sec-en">NEXT SEASON</h2><p class="sec-sub">次の季節へ</p></header>
-  <ul class="n-seasons" data-seasons>
-    <li data-s="0"><img src="assets/img/sb-spring.webp" alt="春：桜の枝と花びらを添えた、色絵の麻の葉の白い楕円鉢" width="1473" height="1068" loading="lazy"><span>春</span></li>
-    <li data-s="1"><img src="assets/img/sb-summer.webp" alt="夏：青もみじを添えた、山と雁を描いた三日月形の鉢" width="1080" height="720" loading="lazy"><span>夏</span></li>
-    <li data-s="2"><img src="assets/img/sb-autumn.webp" alt="秋：南天と銀杏をのせた、金の丸紋をつないだ白い大皿" width="1470" height="1070" loading="lazy"><span>秋</span></li>
-    <li data-s="3"><img src="assets/img/sb-winter.webp" alt="冬：湯気の立つ、染付のマグカップ" width="1429" height="1101" loading="lazy"><span>冬</span></li>
-  </ul>
-  <p class="n-next-line" data-next-line hidden>次に景色が替わるのは、<span data-next></span>。</p>
 </section>
 </main>
-
+<a class="story-fab is-off" tabindex="-1" aria-hidden="true" data-fab-after="gallery" href="https://jihyoue.base.shop/" target="_blank" rel="noopener" aria-label="ショップ（別のページで開きます）"><span>SHOP <span aria-hidden="true">↗</span></span></a>
 <svg class="wave" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 70 L90 40 L170 62 L270 22 L360 58 L450 34 L560 66 L660 28 L760 60 L860 36 L1000 64 L1000 120 L0 120Z" fill="#DCE1E7"/><path d="M0 92 L120 60 L220 84 L330 52 L450 86 L580 56 L700 88 L820 58 L920 84 L1000 70 L1000 120 L0 120Z" fill="#8791A0"/><path d="M0 108 L140 84 L260 104 L400 80 L540 106 L690 82 L830 104 L950 88 L1000 96 L1000 120 L0 120Z" fill="#22252B"/></svg>
-<section class="cl" aria-label="結び">
-  <figure class="cl-pic"><img src="assets/img/cl-0723.webp" alt="木の葉に手をのばす野﨑洋光さん" width="1600" height="1066" loading="lazy"></figure>
-  <div class="cl-body">
-    <p class="cl-quote"><span class="nb">なんでもいいんです。</span><span class="nb">その、なんでもを知っていたら</span><span class="nb">少し楽しくなるんです。</span><span class="cl-by"><span aria-hidden="true">――</span>料理人　野﨑洋光</span></p>
-    <a class="btn btn-solid cl-go" href="https://jihyoue.base.shop/" target="_blank" rel="noopener">ショップで購入する</a>
-  </div>
-</section>
-
 <footer class="foot">
   <div class="col col-wide">
+    <div class="foot-note">
+      <p class="fn-quote"><span class="nb">なんでもいいんです。</span><span class="nb">その、なんでもを知っていたら</span><span class="nb">少し楽しくなるんです。</span><span class="fn-by"><span aria-hidden="true">――</span>料理人　野﨑洋光</span></p>
+    </div>
     <div class="fb">
       <div><p class="fb-h">ご案内</p><ul><li><a href="story/index.html">ストーリー</a></li><li><a href="#gallery">ギャラリー</a></li><li><a href="gallery/tanpin/index.html">単品販売</a></li><li><a href="foryou/index.html">お手元に届いた方へ</a></li><li><a href="https://jihyoue.base.shop/" target="_blank" rel="noopener">ショップ ↗</a></li></ul></div>
       <div><p class="fb-h">作り手</p><ul><li><a href="makers/fukusen/index.html">福泉窯</a></li><li><a href="makers/kawamoto/index.html">川本治兵衛商店</a></li><li><a href="makers/nozaki/index.html">野﨑洋光</a></li></ul></div>
@@ -244,7 +200,8 @@
     <p class="copy">© 2026 和季づき</p>
   </div>
 </footer>
-
-<script src="assets/js/numa.js?v=5" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/top.js?v=15" defer></script>
+<script src="assets/js/emaki.js?v=1" defer></script>
 </body>
 </html>

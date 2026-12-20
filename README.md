@@ -1,4 +1,1 @@
-# cloudefun
-
-和季づき ブランドサイトの3つめのデザイン案（「沼」案：ひと皿ずつ、深くなる）。静的な HTML/CSS/JS。
-詳しい方針と作業の決まりは CLAUDE.md を参照。
+# samplewakurashi
