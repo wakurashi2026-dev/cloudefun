@@ -1,0 +1,23 @@
+/* 読みやすさ・押しやすさ（2026-12）。全ページの最後に読む */
+/* 小さすぎる文字は 12.5px まで上げる */
+.sn a, .gp-label, .mk .eyebrow, .pl-meta, .gp-pg-k, .tan-link, .cmp-no, .mk .ml-lead, .mk .ml-name,
+.care thead th, .pk-ph, .pk-note, .tile-no, .prod-no, .gal-quote .gq-by, .fn-quote .fn-by, .tp-who small,
+.makers .maker-tag, .prod-set, .sb-sekki, .st-sub, .trio-name, .head-back { font-size: 12.5px; }
+@media (min-width: 760px) { .pk-inset { font-size: 12.5px; } .st-no, .st-more { font-size: 12.5px; } }
+@media (max-width: 759px) { .st-no, .st-more { font-size: 12px; } }
+/* 押せる範囲：見た目は変えずに、縦横 44px 以上に広げる */
+.head-logo, .head-shop, .head-back, .sn a, .st-pause, .st-idx button, .btn, .pd-go, .tan-link, .cmp-link a,
+.st-start, .crumb a, .pl-where a, .cmp-tan a, .tc-name, .tc-makers a, .fv-btn { position: relative; }
+.head-logo::before, .head-shop::before, .head-back::before, .sn a::before, .st-pause::before, .btn::before, .pd-go::before,
+.tan-link::before, .cmp-link a::before, .st-start::before, .crumb a::before, .pl-where a::before, .cmp-tan a::before,
+.tc-name::before, .tc-makers a::before, .fv-btn::before, .pk-dot::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%);
+}
+/* 其のN のタブ：横に流れる帯の中なので、外へ広げられない。上下の余白で 44px にする */
+.sn a { padding-top: 16px; padding-bottom: 16px; }
+
+/* 12px より小さく出ていた4か所を 12px に（2026-12）。（税込）・「単」の丸印・「4点セット」・スマホの SHOP の札 */
+.tile-price small { font-size: max(12px, .72em); }
+.tan-ic { width: 18px; height: 18px; font-size: 12px; }
+@media (max-width: 759px) { .prod-set b { font-size: 12px; } }
+.story-fab { font-size: 12px; }

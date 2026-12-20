@@ -30,7 +30,7 @@ h1, h2, h3, .sec-title, .gift-title { color: var(--head-ink); }
 .sn-track::-webkit-scrollbar { display: none; }
 .sn-inner { position: relative; width: max-content; min-width: 100%; margin-inline: auto; }
 .sn ul { display: flex; justify-content: center; padding-inline: 8px; }
-.sn a { display: block; padding: 12px 15px; font: 700 11.5px/1 var(--en); letter-spacing: 0.16em; color: #74777e; text-decoration: none; transition: color .3s ease; white-space: nowrap; }
+.sn a { display: block; padding: 12px 15px; font: 700 11.5px/1 var(--en); letter-spacing: 0.16em; color: #686b72; text-decoration: none; transition: color .3s ease; white-space: nowrap; }
 .sn a[aria-current="true"] { color: var(--head-ink); }
 .sn-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--head-ink); opacity: 0; transition: transform .5s cubic-bezier(.4, 0, .2, 1), width .5s cubic-bezier(.4, 0, .2, 1), opacity .3s ease; }
 
@@ -135,7 +135,8 @@ h1, h2, h3, .sec-title, .gift-title { color: var(--head-ink); }
 @media (min-width: 900px) { .tiles { grid-template-columns: repeat(3, 1fr); gap: 44px 22px; } }
 .tile a { display: block; text-decoration: none; }
 .tile-img { aspect-ratio: 4 / 3; background: var(--gray); overflow: hidden; }
-.tile-img img { width: 100%; height: 100%; object-fit: cover; }
+.tile-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.tile a:hover .tile-img img { transform: scale(1.03); }
 .tile-no { margin-top: 12px; font: 700 11px/1.6 var(--jp); letter-spacing: 0.2em; color: var(--slate); }
 .tile-title { font: 700 clamp(13px, 3.5vw, 16px)/1.7 var(--head); letter-spacing: 0.06em; }
 .tile-sub { font-size: clamp(11.5px, 3vw, 13px); line-height: 1.8; color: var(--muted); }
@@ -227,7 +228,7 @@ h1, h2, h3, .sec-title, .gift-title { color: var(--head-ink); }
 .gal-note { text-align: center; margin: 0 auto clamp(36px, 6vw, 56px); }
 .gal-quote { font: 400 13px/2.2 var(--jp); color: #555a62; }
 .gal-quote .nb { display: inline-block; }
-.gal-quote .gq-by { display: block; margin-top: 2px; font-size: 11px; color: #74777e; }
+.gal-quote .gq-by { display: block; margin-top: 2px; font-size: 11px; color: #686b72; }
 .gal-after { width: fit-content; max-width: 100%; margin: 18px auto 0; padding-top: 18px; border-top: 1px solid #cfd2d6; font: 400 12.5px/2.1 var(--jp); color: #666a72; }
 .gal-after .nb { display: inline-block; }
 
@@ -331,7 +332,7 @@ a { transition: color .3s ease, border-color .3s ease, background-color .3s ease
 .top-copy { text-align: center; padding: clamp(40px, 8vw, 72px) 20px 0; }
 .tc-main { font: 700 clamp(17px, 4.9vw, 30px)/1.9 var(--head); letter-spacing: 0.1em; color: var(--ink); }
 .tc-l { display: block; }
-.tc-sub { margin-top: clamp(14px, 3vw, 22px); font: 400 clamp(12.5px, 3.4vw, 15px)/1.9 var(--jp); letter-spacing: 0.12em; color: #74777e; }
+.tc-sub { margin-top: clamp(14px, 3vw, 22px); font: 400 clamp(12.5px, 3.4vw, 15px)/1.9 var(--jp); letter-spacing: 0.12em; color: #686b72; }
 .tc-sub .nb { display: inline-block; }
 .olb--dk { margin-top: clamp(24px, 5vw, 36px); border-color: #a9adb3; color: var(--ink); }
 .olb--dk:hover, .olb--dk:focus-visible { background: var(--ink); border-color: var(--ink); color: #fff; }
@@ -551,7 +552,7 @@ h1, h2, h3 { text-wrap: balance; }
 .ote-list { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .ote-list li { border-bottom: 1px solid var(--line); }
 .ote-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 4px; color: var(--ink); text-decoration: none; font: 500 15px/1.7 var(--jp); letter-spacing: 0.06em; }
-.ote-list a::after { content: "→"; color: #74777e; flex: none; }
+.ote-list a::after { content: "→"; color: #686b72; flex: none; }
 .ote-list a:hover, .ote-list a:focus-visible { background: #f4f5f6; }
 .ote-list a:active { background: #8791A0; color: #fff; }
 
@@ -649,3 +650,627 @@ body { background: var(--bg); }
   .sb-autumn img { object-position: 42% 70%; }
   .sb-winter img { object-position: 58% 45%; }
 }
+
+/* トップのキャッチ：1行目だけ大きく、2・3行目は小さく添える */
+.tc-main .tc-sub { font-size: 0.6em; line-height: 2.1; letter-spacing: 0.16em; color: var(--muted); }
+.tc-main .tc-sub:nth-child(2) { margin-top: 0.9em; }
+/* 右のボタン：ショップへ直通（呉須） */
+.story-fab { background: var(--gosu); }
+.story-fab:hover, .story-fab:focus-visible { background: #12223f; }
+
+/* ロゴの下：ストーリーと作り手へ、すぐ行けるように */
+.hero-jump { display: flex; justify-content: center; gap: clamp(28px, 8vw, 56px); margin-top: clamp(24px, 5vw, 36px); }
+.hero-jump a { display: grid; justify-items: center; gap: 6px; padding: 6px 4px 10px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--sabi); }
+.hj-en { font: 500 12px/1 var(--head); letter-spacing: 0.28em; color: var(--gosu); }
+.hj-jp { font: 500 14.5px/1.4 var(--jp); letter-spacing: 0.14em; }
+.hero-jump a:hover .hj-jp, .hero-jump a:focus-visible .hj-jp { color: var(--gosu); }
+/* 右のボタン：黒、少し下に */
+.story-fab { top: 72%; background: var(--ink); }
+.story-fab:hover, .story-fab:focus-visible { background: #000; }
+
+/* 季節の帯の下：次に季節が替わる日 */
+.sb-next { margin: 14px 0 0; padding-inline: 20px; text-align: center; font: 400 13.5px/1.8 var(--head); letter-spacing: 0.1em; color: var(--muted); }
+.sb-next span { color: var(--sabi); }
+/* STORY欄：だしポットの話の、はじめと結びだけ */
+.story-peek { max-width: 560px; margin: clamp(28px, 6vw, 40px) auto 0; padding: clamp(24px, 5vw, 32px) 4px; border-block: 1px solid var(--line); font: 400 14.5px/2.1 var(--head); letter-spacing: 0.06em; }
+.story-peek .sp-h { margin-bottom: 14px; font: 500 12.5px/1 var(--head); letter-spacing: 0.24em; color: var(--sabi); }
+.story-peek .sp-big { margin-top: 1.1em; font-size: clamp(18px, 4.6vw, 22px); line-height: 1.9; color: var(--head-ink); }
+.story-peek .sp-gap { margin: .3em 0; color: var(--sabi); letter-spacing: 0.4em; }
+.story-peek .sp-more { margin-top: 18px; }
+.story-peek .sp-more a { display: inline-block; padding: 6px 2px; font: 500 14.5px/1.6 var(--jp); letter-spacing: 0.12em; color: var(--ink); text-decoration: underline; text-decoration-color: var(--sabi); text-underline-offset: 8px; }
+.story-peek .sp-more a::after { content: "→"; margin-left: .6em; color: var(--sabi); display: inline-block; }
+
+/* 作り手とコンセプトを一つに：三者のあとに、方程式のことば */
+.anchor { display: block; position: relative; top: calc(-1 * var(--head-h)); }
+.mk-concept { max-width: 760px; margin: clamp(40px, 8vw, 64px) auto 0; text-align: center; }
+
+/* 季節の帯：今の季節以外を少し暗く（日付で自動。JSが動かないときは全部そのまま） */
+.season-band.has-now .sb-tile:not(.is-now) img { filter: brightness(.68) saturate(.9); }
+
+/* トップ写真：撮影写真（0302）1枚。指定の切り出しのまま、どの幅でも切らずに見せる */
+.top-photo .tp-img.tp-a { height: auto; max-height: none; aspect-ratio: 2880 / 1622; object-position: 50% 50%; }
+.top-photo::before { background: radial-gradient(ellipse 60% 60% at 0% 0%, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 70%); }
+@media (min-width: 760px) { .tp-who { right: clamp(16px, 3vw, 40px); bottom: clamp(14px, 2.4vw, 28px); } }
+/* PC：トップ写真は幅1080pxまで、中央に（指定の切り出しは切らない） */
+@media (min-width: 1120px) { .top-photo { max-width: 1080px; margin: 24px auto 0; } }
+/* 作り手：野﨑さんの写真（0720のバストショット）。枠いっぱいに敷き、PCの4:3の枠では頭を上寄りに */
+.maker-img--photo { position: relative; }
+.maker-img--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 50% 42%; }
+/* PC：季節の4枚もトップ写真と同じ幅（1080px）に */
+@media (min-width: 1120px) { .season-band ul { max-width: 1080px; margin-inline: auto; } }
+
+/* トップ写真の上のキャッチ（PCとタブレット）。写真の左端につけた白いアミの下地に、墨色の文字。一言と一緒に、開いたとき一度だけふわっと現れる */
+.tp-voice .tp-catch { display: none; }
+.tp-voice .tp-catch > span { animation: tpIn .7s ease .05s both; } /* 白い下地は最初から出しておき、文字だけが現れる */
+@keyframes tpIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tp-voice .tp-catch > span { animation: none; } }
+@media (min-width: 760px) {
+  .top-copy { display: none; }
+  .tp-voice .tp-catch { display: block; width: fit-content; margin: clamp(12px, 2vw, 22px) 0 0 calc(-1 * clamp(14px, 3vw, 36px)); padding: .8em 1em .9em clamp(14px, 3vw, 36px); background: var(--bg); color: var(--ink); text-shadow: none; }
+  .tp-voice .tp-catch span { display: block; }
+  .tpc-1 { font: 500 clamp(18px, 2.8vw, 30px)/1.6 var(--head); letter-spacing: .1em; }
+  .tpc-2 { font: 500 clamp(14px, 1.95vw, 21px)/1.8 var(--head); letter-spacing: .12em; }
+  .tpc-1 + .tpc-2 { margin-top: .6em; }
+}
+
+.top-photo::before { display: none; }
+@media (min-width: 760px) { .tp-voice .tp-catch { margin-top: 0; } }
+
+/* スマホもキャッチは写真の左上（白いアミに明朝・墨色）。人物にかからない幅に収める */
+.top-copy { display: none; }
+@media (max-width: 759px) {
+  .tp-voice { left: 0; top: 10px; }
+  .tp-voice .tp-catch { display: block; width: fit-content; padding: .6em .8em .65em 12px; background: var(--bg); color: var(--ink); text-shadow: none; }
+  .tp-voice .tp-catch span { display: block; }
+  .tpc-1 { font: 500 clamp(10px, 3.2vw, 14px)/1.6 var(--head); letter-spacing: .06em; }
+  .tpc-2 { font: 500 clamp(9px, 2.7vw, 12px)/1.7 var(--head); letter-spacing: .06em; }
+  .tpc-1 + .tpc-2 { margin-top: .3em; }
+}
+
+/* 一言とキャッチを一枚の白い下地に。下地は写真の左上の角につける。一言の下に錆の細い線 */
+.tp-voice { top: clamp(8px, 2vw, 24px); left: clamp(8px, 2vw, 24px); } /* 下地は写真の縁から少し離す */
+.tp-voice .tp-catch .tpc-q { width: fit-content; color: var(--ink); border-bottom: 1px solid var(--sabi); }
+@media (min-width: 760px) {
+  .tp-voice .tp-catch { margin: 0; padding: clamp(14px, 2.2vw, 26px) clamp(14px, 1.8vw, 22px) clamp(16px, 2.4vw, 28px); }
+  .tpc-q { font: 500 clamp(15px, 2vw, 22px)/1.6 var(--head); letter-spacing: .14em; padding-bottom: .45em; margin-bottom: .65em; }
+}
+@media (max-width: 759px) {
+  .tp-voice .tp-catch { padding: .7em .65em .65em; }
+  .tpc-q { font: 500 clamp(10px, 3vw, 13px)/1.6 var(--head); letter-spacing: .08em; padding-bottom: .3em; margin-bottom: .45em; }
+}
+
+/* 下地の角にカギの線：左上は錆、右下は呉須（絵付けの色なので下に置く） */
+.tp-voice .tp-catch { position: relative; }
+.tp-voice .tp-catch::before, .tp-voice .tp-catch::after { content: ""; position: absolute; width: clamp(14px, 3vw, 34px); height: clamp(14px, 3vw, 34px); pointer-events: none; }
+.tp-voice .tp-catch::before { left: 0; top: 0; border-top: 2px solid var(--sabi); border-left: 2px solid var(--sabi); }
+.tp-voice .tp-catch::after { right: 0; bottom: 0; border-bottom: 2px solid var(--gosu); border-right: 2px solid var(--gosu); }
+/* 「」の線：下地の外側に、ぴったりつける（太さ4px） */
+.tp-voice .tp-catch { --cg: 0px; }
+.tp-voice .tp-catch::before, .tp-voice .tp-catch::after { width: clamp(18px, 3.4vw, 40px); height: clamp(18px, 3.4vw, 40px); }
+.tp-voice .tp-catch::before { left: calc(-1 * var(--cg) - 4px); top: calc(-1 * var(--cg) - 4px); border-top-width: 4px; border-left-width: 4px; }
+.tp-voice .tp-catch::after { right: calc(-1 * var(--cg) - 4px); bottom: calc(-1 * var(--cg) - 4px); border-bottom-width: 4px; border-right-width: 4px; }
+/* スマホ：「」の線まで含めて、人物にかからない幅に収める（写真の左から50%まで） */
+@media (max-width: 759px) {
+  .tp-voice .tp-catch { padding: .6em .5em .55em; }
+  .tpc-q { font-size: clamp(9.5px, 2.8vw, 13px); letter-spacing: .04em; }
+  .tpc-1 { font-size: clamp(9.5px, 2.95vw, 14px); letter-spacing: .02em; }
+  .tpc-2 { font-size: clamp(8.5px, 2.5vw, 12px); letter-spacing: .02em; }
+}
+/* 2・3行目は長いので、ごく狭い画面（360px 未満）だけ読点のあとで折り返す */
+.tp-voice .tp-catch .tpc-w { display: inline; }
+@media (max-width: 359px) { .tp-voice .tp-catch .tpc-w { display: block; } }
+
+/* キャッチ：写真の上は一言と1行目まで。2・3行目は写真のすぐ下に、大きめの明朝で */
+.top-copy { display: block; max-width: 1080px; margin: 0 auto; padding: clamp(24px, 4vw, 44px) 20px 0; text-align: center; }
+.tc-below { color: var(--ink); }
+.tc-b { display: block; font: 500 clamp(16px, 2.6vw, 30px)/1.75 var(--head); letter-spacing: 0.1em; }
+.tc-b + .tc-b { margin-top: clamp(4px, .8vw, 10px); }
+.tc-b .nw { display: inline-block; }
+
+/* キャッチ2行目の「料理人野﨑洋光」は作り手のページへ。その下に、窯元とうつわ屋（それぞれのページへ） */
+.tc-name { color: inherit; text-decoration: underline; text-decoration-color: var(--sabi); text-decoration-thickness: 1px; text-underline-offset: .3em; }
+.tc-name:hover, .tc-name:focus-visible { color: var(--gosu); }
+.tc-makers { margin-top: clamp(10px, 1.6vw, 18px); font: 400 clamp(12.5px, 1.3vw, 14px)/1.9 var(--jp); letter-spacing: 0.1em; color: #62666E; }
+.tc-makers a { color: inherit; text-decoration: none; padding-block: 6px; }
+.tc-makers a:hover, .tc-makers a:focus-visible { color: var(--gosu); text-decoration: underline; text-decoration-color: var(--sabi); text-underline-offset: .3em; }
+
+/* ============ 2026-12：cloudefun から取り込み。入口は「写真＋帯」、STORY は1画面のスライド ============ */
+:root { --m-pad: clamp(18px, 3vw, 40px); }
+.tf { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - var(--m-head-h, 96px)); min-height: 560px; }
+.tf-pic { margin: 0; min-height: 0; overflow: hidden; }
+.tf-pic picture { display: block; height: 100%; }
+.tf-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.tf-band { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 4vw, 56px); align-items: end; width: 100%; max-width: 1200px; margin: 0 auto; padding: 22px var(--m-pad) 26px; box-sizing: border-box; }
+.tf-q { display: inline-block; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--sabi); font: 500 clamp(14px, 1.2vw, 16px)/1.5 var(--head); letter-spacing: 0.14em; color: var(--ink); }
+.tf-c1 { margin: 0; font: 500 clamp(28px, 3vw, 42px)/1.35 var(--head); letter-spacing: 0.08em; color: #000; white-space: nowrap; }
+.tf-b { margin: 0; font: 500 clamp(15px, 1.25vw, 18px)/1.9 var(--head); letter-spacing: 0.1em; color: var(--ink); }
+.tf-line { display: block; } .tf-line .nw { display: inline-block; }
+.tf-r .tc-makers { margin-top: 6px; text-align: left; }
+@media (max-width: 759px) {
+  .tf { grid-template-rows: auto auto; height: auto; min-height: 0; }
+  .tf-pic { aspect-ratio: 2880 / 1622; }
+  .tf-pic img { object-position: 50% 50%; }
+  .tf-band { grid-template-columns: 1fr; row-gap: 12px; align-content: start; padding: 18px calc(var(--m-pad) + 26px) 22px var(--m-pad); }
+  .tf-c1 { font-size: min(26px, calc((100vw - 2 * var(--m-pad) - 26px) / 15.2)); }
+  .tf-b { font-size: 15px; line-height: 1.85; }
+}
+/* ---------- STORY：1画面で完結するスライド。写真は順番を決めずに切り替わり、写真の中に短冊の札（縦書き） ---------- */
+.st { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: calc(100svh - var(--m-head-h)); min-height: 600px; margin-top: clamp(64px, 9vw, 104px); }
+.st-stage { position: relative; overflow: hidden; background: #2b2d31; }
+.st-slide { position: absolute; inset: 0; display: block; color: inherit; text-decoration: none; visibility: hidden; }
+.st-slide.is-on { visibility: visible; }
+.st-slide.is-in { z-index: 2; }
+.st-slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 50%); transform: scale(var(--z, 1)); transition: transform 1.8s cubic-bezier(.22, 1, .36, 1); }
+/* 短冊：ページの地と同じ色、墨の縦書き。左右どちらかに */
+.st-plate { position: absolute; top: 50%; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: 26px 30px 24px; background: var(--bg); color: var(--ink); opacity: 0; transform: translateY(calc(-50% + 12px)); transition: opacity .3s ease, transform .3s ease; }
+.st-slide[data-side="left"] .st-plate { left: max(var(--m-pad), calc((100vw - 1200px) / 2 + var(--m-pad))); }
+.st-slide[data-side="right"] .st-plate { right: max(var(--m-pad), calc((100vw - 1200px) / 2 + var(--m-pad))); }
+.st-slide.is-on .st-plate { opacity: 1; transform: translateY(-50%); transition: opacity .8s ease .55s, transform 1s cubic-bezier(.22, 1, .36, 1) .55s; }
+.st-no { font: 500 12px/1 var(--head); letter-spacing: 0.22em; color: var(--sabi); }
+.st-v { writing-mode: vertical-rl; height: 18em; font-size: 15px; }
+.st-t { display: block; margin-left: 20px; font: 700 26px/1.5 var(--head); letter-spacing: 0.16em; color: var(--head-ink); }
+.st-x { display: block; font: 400 15px/2.15 var(--head); letter-spacing: 0.1em; }
+.tcy { text-combine-upright: all; }
+.st-more { display: inline-block; padding-bottom: 4px; border-bottom: 1px solid var(--sabi); font: 500 12.5px/1.6 var(--jp); letter-spacing: 0.12em; }
+.st-more::after { content: "→"; margin-left: .6em; color: var(--sabi); }
+.st-slide:hover .st-more, .st-slide:focus-visible .st-more { color: var(--gosu); }
+/* 下の帯：見出しと、章の目次（いまの章は錆の線がのびる）と、止めるボタン */
+.st-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: clamp(20px, 3vw, 48px); width: 100%; max-width: 1200px; margin: 0 auto; padding: 12px var(--m-pad) 14px; box-sizing: border-box; }
+.st-name { display: flex; align-items: baseline; gap: 14px; margin: 0; }
+.st-en { font: 700 22px/1 var(--head); letter-spacing: 0.04em; color: var(--gosu); }
+.st-sub { font: 700 11.5px/1 var(--head); letter-spacing: 0.14em; color: var(--head-ink); }
+.st-idx { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.st-idx button { display: block; width: 100%; padding: 8px 0 6px; border: 0; background: none; cursor: pointer; text-align: left; color: #686b72; }
+.st-line { display: block; height: 2px; margin-bottom: 10px; background: var(--line); overflow: hidden; }
+.st-line i { display: block; width: 0; height: 100%; background: var(--sabi); }
+.st-idx-no { margin-right: .8em; font: 500 12px/1 var(--head); letter-spacing: 0.16em; color: var(--sabi); }
+.st-idx-t { font: 500 13px/1 var(--head); letter-spacing: 0.08em; }
+.st-idx button[aria-current="true"] { color: var(--ink); }
+.st-idx button[aria-current="true"] .st-line i { width: 100%; }
+.st.is-auto .st-idx button[aria-current="true"] .st-line i { width: 0; animation: stFill var(--st-dur, 6.5s) linear forwards; }
+.st.is-hold .st-line i { animation-play-state: paused !important; }
+@keyframes stFill { to { width: 100%; } }
+.st-pause { position: relative; width: 38px; height: 38px; padding: 0; border: 1px solid #a9adb3; border-radius: 4px; background: #FDFDFD; cursor: pointer; }
+.st-pause span::before, .st-pause span::after { content: ""; position: absolute; top: 12px; width: 3px; height: 12px; background: var(--ink); }
+.st-pause span::before { left: 14px; } .st-pause span::after { left: 20px; }
+.st-pause[aria-pressed="true"] span::before { left: 15px; width: 0; height: 0; background: none; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--ink); }
+.st-pause[aria-pressed="true"] span::after { display: none; }
+.st-pause:hover { background: #F0F1F3; } .st-pause:active { background: #8791A0; }
+@media (max-width: 759px) {
+  .st { min-height: 560px; }
+  .st-slide img { object-position: var(--op-sp, var(--op, 50% 50%)); }
+  .st-plate { top: auto; bottom: 14px; gap: 14px; padding: 18px 18px 16px; transform: translateY(12px); }
+  .st-slide.is-on .st-plate { transform: none; }
+  .st-slide[data-side="left"] .st-plate { left: 12px; } .st-slide[data-side="right"] .st-plate { right: 12px; }
+  .st-v { height: 16.5em; font-size: 13px; }
+  .st-t { margin-left: 14px; font-size: 21px; }
+  .st-x { font-size: 13px; line-height: 2; }
+  .st-more { font-size: 12px; }
+  .st-bar { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; padding: 8px var(--m-pad) 10px; }
+  .st-sub, .st-idx-t { display: none; }
+  .st-en { font-size: 18px; }
+  .st-idx { gap: 10px; }
+  .st-idx button { padding: 10px 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .st-slide img, .st-plate { transition: none !important; } }
+
+@media (max-width: 1119px) { .st-sub { display: none; } }
+.st-idx-t { white-space: nowrap; }
+.st-idx button[aria-current="true"] .st-line { background: rgba(138, 85, 54, .25); }
+.st { margin-top: 0; }
+.st-bar .st-en { font-family: var(--head); }
+
+/* スマホ：小さすぎる字を 12.5px 以上に */
+@media (max-width: 759px) {
+  .prod-no, .maker-tag, .makers .maker-tag, .sb-sekki, .fn-quote .fn-by, .st-no, .st-more, .st-idx-no { font-size: 12.5px; }
+  .sec-sub, .head-back, .head-shop, .hj-en, .fb-h, .copy { font-size: 12.5px; }
+  .tile-price small { font-size: 12.5px; }
+}
+
+/* ============ 2026-12：入口の帯（右にサブキャッチ→作り手→いまの季づき）。大きいロゴと季節の帯は外した ============ */
+/* 帯：左に一言とメインキャッチ、右にサブキャッチ→作り手→季節（この並びは崩さない）。間を広くとる */
+.tf-band { grid-template-columns: minmax(0, 1fr) minmax(0, 380px); column-gap: clamp(40px, 5vw, 80px); align-items: end; padding: clamp(30px, 3.6vw, 48px) var(--m-pad) clamp(30px, 3.6vw, 48px); }
+.tf-q { margin-bottom: 14px; }
+.tf-r { display: flex; flex-direction: column; gap: 10px; }
+.tf-b { font-size: clamp(15px, 1.15vw, 16.5px); line-height: 1.95; }
+.tf-r .tc-makers { margin: 0; }
+.kz { display: flex; align-items: center; gap: 10px; margin: 4px 0 0; }
+.kz img { display: block; width: 30px; height: 30px; object-fit: cover; border-radius: 2px; }
+.kz-t { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+.kz-now { font: 500 13px/1.5 var(--head); letter-spacing: 0.12em; color: var(--ink); }
+.kz-now b { margin-left: .5em; font-weight: 700; }
+.kz-next { font: 400 12.5px/1.5 var(--jp); letter-spacing: 0.06em; color: #62666E; }
+.kz-next em { font-style: normal; color: var(--sabi); }
+@media (max-width: 759px) {
+  .tf-band { grid-template-columns: 1fr; row-gap: 0; padding: 26px calc(var(--m-pad) + 26px) 30px var(--m-pad); }
+  .tf-r { margin-top: 30px; gap: 8px; }
+  .tf-b { font-size: 14.5px; line-height: 1.9; }
+}
+@media (min-width: 760px) { .tf-c1 { font-size: clamp(26px, 2.8vw, 40px); } .tf-r .tc-makers .nw { display: block; } }
+
+/* 2026-12：サブキャッチを大きく（PCは2行、スマホは3行の長さをそろえる）。季節は「今は冬、小雪　12月7日から大雪」の1行 */
+.tf-b { font-size: clamp(17px, 1.35vw, 19.5px); line-height: 1.95; letter-spacing: 0.1em; }
+@media (min-width: 760px) { .tf-band { grid-template-columns: minmax(0, 1fr) minmax(0, max-content); column-gap: clamp(40px, 4.4vw, 72px); } .tf-line { white-space: nowrap; } }
+.kz-t { display: block; font: 500 13px/1.6 var(--head); letter-spacing: 0.1em; color: var(--ink); }
+@media (max-width: 759px) {
+  .tf-r { margin-top: 52px; gap: 16px; }
+  .tf-b { font-size: min(17px, calc((100vw - 2 * var(--m-pad) - 26px) / 19)); }
+  .kz { margin-top: 6px; }
+}
+
+/* 入口：十字の割り付け（左上に写真、右に縦の欄、下にキャッチ。線は細いグレー） */
+.cx { --cx-pad: clamp(18px, 4.4vw, 72px); display: grid; grid-template-columns: minmax(0, 72fr) minmax(0, 28fr); grid-template-rows: minmax(0, 68fr) minmax(0, 32fr); height: calc(100svh - var(--m-head-h, 96px)); min-height: 520px; }
+.cx-pic { margin: 0; min-height: 0; overflow: hidden; }
+.cx-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 78%; }
+.cx-v { border-left: 1px solid var(--line); }
+.cx-c { border-top: 1px solid var(--line); padding: clamp(28px, 7svh, 72px) var(--cx-pad) 0; min-width: 0; }
+.cx-e { border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.cx-c1 { margin: 0; font: 500 min(40px, calc((72vw - 2 * var(--cx-pad)) / 15.4))/1.5 var(--head); letter-spacing: 0.08em; color: #000; white-space: nowrap; }
+.cx-sub { display: flex; flex-direction: column; gap: 14px; padding: clamp(64px, 8vw, 120px) clamp(18px, 4.4vw, 72px) 0; border-top: 1px solid var(--line); }
+.cx-sub .tc-makers { margin: 0; }
+@media (max-width: 759px) {
+  .cx-pic img { object-position: 64% 50%; }
+  .cx-sub { padding: 56px calc(var(--m-pad) + 26px) 0 var(--m-pad); gap: 16px; }
+}
+/* 右の縦の欄：縦書き */
+.cx-v { display: flex; justify-content: center; padding-top: clamp(28px, 6svh, 64px); min-width: 0; overflow: hidden; }
+.cx-vt { margin: 0; writing-mode: vertical-rl; font: 500 clamp(22px, 2.9vw, 44px)/1.9 var(--head); letter-spacing: 0.22em; color: #000; }
+@media (max-width: 759px) {
+  /* スマホ：写真を正方形に近く。入口の下にサブキャッチがのぞく高さ */
+  .cx { grid-template-columns: minmax(0, 76fr) minmax(0, 24fr); grid-template-rows: minmax(0, 1fr) clamp(150px, 28svh, 240px); height: calc(100svh - var(--m-head-h, 96px) - 60px); min-height: 0; }
+  .cx-v { padding-top: 26px; }
+  .cx-vt { font-size: min(22px, 5.6vw); line-height: 1.75; letter-spacing: 0.18em; }
+  .cx-c { padding: clamp(22px, 4svh, 36px) var(--m-pad) 0; }
+  .cx-c1 { font-size: calc((76vw - 2 * var(--m-pad)) / 15.4); }
+  .cx-sub { padding-top: 26px; }
+}
+@media (max-width: 759px) {
+  /* スマホ：写真を含めた十字全体を正方形に。交点は右下へ */
+  .cx { height: 100vw; min-height: 0; grid-template-columns: minmax(0, 82fr) minmax(0, 18fr); grid-template-rows: minmax(0, 80fr) minmax(0, 20fr); }
+  .cx-pic img { object-position: 62% 60%; }
+  .cx-v { padding-top: 16px; }
+  .cx-vt { font-size: min(22px, 5.6vw); line-height: 1; letter-spacing: 0.2em; }
+  .cx-c { display: flex; align-items: center; padding: 0 var(--m-pad); }
+  .cx-c1 { font-size: calc((82vw - 2 * var(--m-pad)) / 15.4); }
+  /* サブキャッチは1画面目の下にのぞく位置から */
+  .cx-sub { padding-top: max(40px, calc(100svh - var(--m-head-h, 96px) - 100vw - 44px)); }
+}
+@media (max-width: 759px) {
+  /* 案2：サブキャッチは十字のすぐ下。大きさはキャッチ ＞ サブキャッチ ＞ 縦の文字 */
+  .cx-sub { padding-top: 56px; }
+  .cx-sub .tf-b { font-size: 15px; line-height: 2; }
+  .cx-vt { font-size: 15px; letter-spacing: 0.32em; color: var(--ink); }
+}
+/* 十字の線は呉須を薄めた網。入口の下の線は引かない */
+.cx { --cx-line: rgba(27, 49, 89, 0.25); }
+.cx-v, .cx-c, .cx-e { border-color: var(--cx-line); }
+.cx-sub { border-top: 0; }
+@media (max-width: 759px) {
+  /* キャッチは2行で大きく。十字全体は正方形のまま */
+  .cx { grid-template-rows: minmax(0, 1fr) auto; }
+  .cx-c { padding: 18px var(--m-pad) 20px; }
+  .cx-l { display: block; }
+  .cx-c1 { font-size: calc((82vw - 2 * var(--m-pad)) / 10.9); line-height: 1.45; }
+}
+/* 十字の線は端まで引かず、内側で止める。ヘッダーの下の線はトップでは引かない */
+body:has(.cx) .sn-track { border-bottom-color: transparent; }
+.cx { position: relative; --cx-x: 72%; --cx-y: 68%; --cx-inset: clamp(14px, 2vw, 28px); }
+.cx-v, .cx-c, .cx-e { border: 0; }
+.cx::before, .cx::after { content: ""; position: absolute; background: var(--cx-line); pointer-events: none; }
+.cx::before { left: calc(var(--cx-x) - 0.5px); top: var(--cx-inset); bottom: var(--cx-inset); width: 1px; }
+.cx::after { top: calc(var(--cx-y) - 0.5px); left: var(--cx-inset); right: var(--cx-inset); height: 1px; }
+@media (max-width: 759px) {
+  /* スマホ：B（交点を極端に右下）。写真は左のだしポットを優先（右の箸は切れてよい） */
+  .cx { --cx-x: 91%; --cx-y: 80%; grid-template-columns: minmax(0, 91fr) minmax(0, 9fr); grid-template-rows: minmax(0, 80fr) minmax(0, 20fr); }
+  .cx-pic img { object-position: 44% 50%; }
+  .cx-v { padding-top: 18px; }
+  .cx-c { display: flex; align-items: center; padding: 0 var(--m-pad); }
+  .cx-c1 { font-size: min(30px, calc((91vw - 2 * var(--m-pad)) / 10.9), calc((20vw - 22px) / 2.95)); }
+}
+@media (max-width: 759px) {
+  /* 写真は画面の端につけない（左と上に余白）。線の始まりは写真の端にそろえる */
+  .cx { --cx-inset: var(--m-pad); }
+  .cx-pic { margin: var(--m-pad) 0 0 var(--m-pad); }
+  .cx-v { padding-top: var(--m-pad); }
+}
+@media (max-width: 759px) {
+  /* サブキャッチは何のサイトかを伝えるので大きめに（いちばん長い行が1行に収まる大きさ） */
+  .cx-sub .tf-b { font-size: min(17px, calc((100vw - 2 * var(--m-pad) - 26px) / 18.8)); line-height: 1.95; }
+}
+@media (max-width: 759px) {
+  /* 「料亭やホテルが選ぶ、」は福泉窯と川本治兵衛商店の両方にかかるので、その後で改行 */
+  .cx-sub .mk-lead { display: block; }
+}
+/* 縦の文字は添える役。キャッチより小さく */
+@media (min-width: 760px) { .cx-vt { font-size: clamp(16px, 1.4vw, 20px); letter-spacing: 0.32em; color: var(--ink); } }
+
+/* STORY：写真は左右に余白をとる。見出し・章の目次・止めるボタンは写真の上に */
+.st { grid-template-rows: auto minmax(0, 1fr); }
+.st-bar { order: -1; padding-top: 0; padding-bottom: 16px; }
+.st-stage { width: calc(100% - 2 * var(--m-pad)); max-width: calc(1200px - 2 * var(--m-pad)); margin-inline: auto; }
+.st-slide[data-side="left"] .st-plate { left: clamp(14px, 3vw, 40px); }
+.st-slide[data-side="right"] .st-plate { right: clamp(14px, 3vw, 40px); }
+/* 入口の写真は上の蛍光灯を切った版（top-cut：元の写真の上 190px を切る）。
+   スマホは写真の高さを切ったぶんだけ低くし、キャッチの段と線をそれに合わせる */
+@media (max-width: 759px) {
+  .cx { --cx-pic-h: calc((80vw - var(--m-pad)) * 0.879); height: auto; grid-template-rows: auto auto; }
+  .cx-pic { height: var(--cx-pic-h); }
+  .cx-c { height: 20vw; }
+  .cx::after { top: calc(var(--m-pad) + var(--cx-pic-h) - 0.5px); }
+}
+/* 試作：写真を右上に。左の縦の欄に「季節は、」、写真の下に「いつもの食卓にあった」 */
+.cx { grid-template-areas: "v p" "e c"; grid-template-columns: minmax(0, 28fr) minmax(0, 72fr); --cx-x: 28%; }
+.cx-pic { grid-area: p; } .cx-v { grid-area: v; } .cx-c { grid-area: c; } .cx-e { grid-area: e; }
+.cx-vt--catch { font-size: clamp(26px, 3vw, 44px); line-height: 1; letter-spacing: 0.16em; color: #000; }
+.cx-c1 { font-size: min(40px, calc((72vw - 2 * var(--cx-pad)) / 11)); }
+@media (max-width: 759px) {
+  .cx { grid-template-columns: minmax(0, 11fr) minmax(0, 89fr); --cx-x: 11%; --cx-pic-h: calc((89vw - var(--m-pad)) * 0.766); }
+  .cx-pic { margin: var(--m-pad) var(--m-pad) 0 0; }
+  .cx-v { padding-top: var(--m-pad); }
+  .cx-vt--catch { font-size: min(26px, 6.6vw); letter-spacing: 0.14em; }
+  .cx-c { padding: 0 var(--m-pad) 0 14px; }
+  .cx-c1 { font-size: min(28px, calc((89vw - var(--m-pad) - 14px) / 10.9)); line-height: 1.4; }
+}
+@media (max-width: 759px) {
+  /* 縦の「季節は、」が画面の端に寄りすぎないよう、左の欄を少し広く */
+  .cx { grid-template-columns: minmax(0, 14fr) minmax(0, 86fr); --cx-x: 14%; --cx-pic-h: calc((86vw - var(--m-pad)) * 0.766); }
+  .cx-c1 { font-size: min(28px, calc((86vw - var(--m-pad) - 14px) / 10.9)); }
+}
+/* 「季節は、」は縦の欄の下に寄せ、写真の下の「いつもの食卓にあった」へ続ける */
+.cx-v { align-items: flex-end; padding-bottom: clamp(14px, 2vw, 28px); }
+/* 写真を左上に戻す（3：前の形）。スマホは写真を縦長に大きく使う */
+.cx { grid-template-areas: "p v" "c e"; grid-template-columns: minmax(0, 72fr) minmax(0, 28fr); --cx-x: 72%; }
+.cx-v { align-items: flex-start; padding-bottom: 0; }
+.cx-c1 { font-size: min(40px, calc((72vw - 2 * var(--cx-pad)) / 15.4)); }
+@media (max-width: 759px) {
+  .cx { grid-template-columns: minmax(0, 91fr) minmax(0, 9fr); --cx-x: 91%; --cx-ratio: 1.333; --cx-pic-h: calc((91vw - var(--m-pad)) * var(--cx-ratio)); }
+  .cx-pic { margin: var(--m-pad) 0 0 var(--m-pad); }
+  .cx-pic img { object-position: 16% 50%; }
+  .cx-v { padding-top: var(--m-pad); }
+  .cx-c { padding: 0 var(--m-pad); height: auto; min-height: 20vw; }
+  .cx-c1 { font-size: min(30px, calc((91vw - 2 * var(--m-pad)) / 10.9), calc((20vw - 22px) / 2.95)); line-height: 1.45; }
+}
+@media (max-width: 759px) {
+  /* 左はだしポットが入るぎりぎり、右は野﨑さんの肩が入るぎりぎり（元の写真の x 252〜1415 を高さいっぱいで） */
+  .cx { --cx-ratio: 1.192; }
+  .cx-pic img { object-position: 21.2% 50%; }
+}
+/* サブキャッチ・作り手・季節は真ん中に（説明文のように見えないよう） */
+.cx-sub { align-items: center; text-align: center; }
+.cx-sub .kz { justify-content: center; }
+@media (max-width: 759px) {
+  .cx-sub { padding-left: var(--m-pad); padding-right: var(--m-pad); }
+}
+@media (max-width: 759px) {
+  /* スマホのサブキャッチは必ず3行：料理人野﨑洋光と／有田焼で贈る、日々のうつわ／和に気づく、コラボレーションギフト */
+  .cx-sub .tf-line:first-child .nw { display: block; }
+}
+@media (max-width: 759px) {
+  /* キャッチは「季節は、」／2字下げて「いつもの食卓にあった」。大きく、縦の線の外まではみ出してよい。
+     縦の線は十字の交点の少し下で止め、文字とは重ねない */
+  .cx-c { height: auto; padding: 18px var(--m-pad) 4px; overflow: visible; }
+  .cx-c1 { font-size: calc((100vw - 2 * var(--m-pad)) / 12.9); line-height: 1.5; letter-spacing: 0.08em; white-space: nowrap; }
+  .cx-l + .cx-l { padding-left: 2em; }
+  .cx::before { bottom: auto; height: calc(var(--cx-pic-h) + 12px); top: var(--m-pad); }
+}
+@media (max-width: 759px) {
+  /* 右端の SHOP の札（幅26px）にかからない大きさ */
+  .cx-c1 { font-size: calc((100vw - var(--m-pad) - 34px) / 12.9); }
+}
+/* 作り手の行：「料亭や旅館・ホテルに選ばれる」の後は点なし。PCは1字あけて続ける */
+@media (min-width: 760px) { .cx-sub .mk-lead { margin-right: 1em; } }
+@media (max-width: 759px) {
+  /* キャッチは気持ち小さく（約26px → 約24px）。サブキャッチは17pxのまま */
+  .cx-c1 { font-size: calc((100vw - var(--m-pad) - 34px) / 14); }
+}
+@media (max-width: 759px) {
+  /* 縦の線は、キャッチ2行目の文字の下づらまで伸ばす */
+  .cx { --cx-c1-fs: calc((100vw - var(--m-pad) - 34px) / 14); }
+  .cx-c1 { font-size: var(--cx-c1-fs); }
+  .cx::before { height: auto; bottom: calc(4px + var(--cx-c1-fs) * 0.25); }
+}
+/* トップのヘッダー左上に野﨑さんの一言（cloudefun と同じ見せ方：明朝・墨色・線なし）。下の階層は STORY のまま */
+.head-q { justify-self: start; margin: 0; font: 500 15px/1.4 var(--head); letter-spacing: 0.14em; color: var(--ink); white-space: nowrap; }
+@media (max-width: 759px) {
+  .head-q { font-size: 12.5px; line-height: 1.45; letter-spacing: 0.1em; }
+  .head-q .nw { display: block; }
+  .head-q .head-q-2 { padding-left: 2em; }
+}
+/* 入口（写真の周りからキャッチまで）は白の下地 */
+.cx { background: #FFFFFF; }
+@media (max-width: 759px) {
+  .cx { padding-bottom: 28px; }
+  .cx::before { bottom: calc(28px + 4px + var(--cx-c1-fs) * 0.25); }
+}
+
+/* PC の入口：スマホと同じ組み方。写真は端につけず、切らずに全体（約1.7:1）、真ん中にまとめて1画面に収める。
+   右に縦の「和を、手元に。」、写真の下にキャッチ2行（2行目は2字下げ）。線は写真の端から、文字の下づらまで */
+@media (min-width: 760px) {
+  .cx {
+    --pw: min(1100px, calc(100vw - 144px - 140px), calc((100svh - var(--m-head-h, 96px) - 250px) * 1.698));
+    --vc: 140px; --cx-top: 40px; --cx-bot: 40px;
+    --cx-c1-fs: min(46px, calc(var(--pw) / 22));
+    height: auto; min-height: 0;
+    grid-template-areas: "p v" "c e"; grid-template-columns: var(--pw) var(--vc); grid-template-rows: auto auto;
+    padding: var(--cx-top) calc((100% - var(--pw) - var(--vc)) / 2) var(--cx-bot);
+  }
+  .cx-pic { margin: 0; height: calc(var(--pw) / 1.698); }
+  .cx-pic img { object-position: 50% 50%; }
+  .cx-v { padding: 0; justify-content: center; align-items: flex-start; }
+  .cx-vt { font-size: 18px; letter-spacing: 0.32em; }
+  .cx-c { display: block; height: auto; padding: 30px 0 0; overflow: visible; }
+  .cx-c1 { font-size: var(--cx-c1-fs); line-height: 1.5; letter-spacing: 0.08em; white-space: nowrap; }
+  .cx-l { display: block; }
+  .cx-l + .cx-l { padding-left: 2em; }
+  .cx::before { left: calc((100% - var(--pw) - var(--vc)) / 2 + var(--pw) - 0.5px); top: var(--cx-top); bottom: calc(var(--cx-bot) + var(--cx-c1-fs) * 0.25); height: auto; }
+  .cx::after { top: calc(var(--cx-top) + var(--pw) / 1.698 - 0.5px); left: calc((100% - var(--pw) - var(--vc)) / 2); right: calc((100% - var(--pw) - var(--vc)) / 2); }
+}
+/* 縦の「和を、手元に。」は、写真の野﨑さんの顔の高さから始める（写真の上から約19%） */
+@media (max-width: 759px) { .cx-v { padding-top: calc(var(--m-pad) + var(--cx-pic-h) * 0.19); } }
+@media (min-width: 760px) { .cx-v { padding-top: calc(var(--pw) / 1.698 * 0.19); } }
+/* 十字の線を、写真の外へ少し伸ばす：縦の線は写真の上（右上）へ、横の線は写真の左（左下）へ */
+@media (max-width: 759px) {
+  .cx { --cx-ext: 10px; }
+  .cx::before { top: calc(var(--m-pad) - var(--cx-ext)); }
+  .cx::after { left: calc(var(--m-pad) - var(--cx-ext)); }
+}
+@media (min-width: 760px) {
+  .cx { --cx-ext: 24px; }
+  .cx::before { top: calc(var(--cx-top) - var(--cx-ext)); }
+  .cx::after { left: calc((100% - var(--pw) - var(--vc)) / 2 - var(--cx-ext)); }
+}
+/* 写真の上下をもう少し切った版（top-0226b：top-0226 の上 80px・下 100px を切る。帽子の上と、カウンターの手前の板を詰める） */
+@media (max-width: 759px) {
+  .cx { --cx-ratio: 1.037; }
+  .cx-pic img { object-position: 21.2% 50%; }
+  .cx-v { padding-top: calc(var(--m-pad) + var(--cx-pic-h) * 0.148); }
+}
+@media (min-width: 760px) {
+  .cx { --cx-ar: 1.951; --pw: min(1100px, calc(100vw - 144px - 140px), calc((100svh - var(--m-head-h, 96px) - 250px) * var(--cx-ar))); }
+  .cx-pic { height: calc(var(--pw) / var(--cx-ar)); }
+  .cx-pic img { object-position: 50% 50%; }
+  .cx-v { padding-top: calc(var(--pw) / var(--cx-ar) * 0.148); }
+  .cx::after { top: calc(var(--cx-top) + var(--pw) / var(--cx-ar) - 0.5px); }
+}
+/* 写真の上の灰色の帯を切り、そのぶん下のカウンター（台）まで見せる版（top-0226c：元の写真の上302pxを切る、下は切らない）。枠の大きさは同じ */
+@media (max-width: 759px) {
+  .cx-pic img { object-position: 19.7% 50%; }
+  .cx-v { padding-top: calc(var(--m-pad) + var(--cx-pic-h) * 0.109); }
+}
+@media (min-width: 760px) {
+  .cx { --cx-ar: 1.859; }
+  .cx-v { padding-top: calc(var(--pw) / var(--cx-ar) * 0.109); }
+}
+/* 作り手へのリンク（料理人野﨑洋光・福泉窯・川本治兵衛商店）：錆の下線と、小さな斜めの矢印 */
+.cx-sub .tc-name { text-underline-offset: .35em; }
+.cx-sub .tc-makers a { text-decoration: underline; text-decoration-color: var(--sabi); text-decoration-thickness: 1px; text-underline-offset: .35em; }
+.cx-sub .tc-name::after, .cx-sub .tc-makers a::after { content: "↗"; display: inline-block; margin-left: .15em; font-size: .62em; vertical-align: .6em; color: var(--sabi); text-decoration: none; }
+/* STORY の帯：「ストーリーをはじめから見る」（ストーリーのページの最初へ）。ボタンの決まり：角丸4px・グレーの枠・ごく薄いベタ・押したとき #8791A0、矢印は錆 */
+.st-bar { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.st-start { display: inline-flex; align-items: center; justify-content: center; gap: .6em; height: 38px; padding: 0 16px; border: 1px solid #a9adb3; border-radius: 4px; background: #FDFDFD; color: var(--ink); text-decoration: none; font: 500 13px/1 var(--head); letter-spacing: 0.08em; white-space: nowrap; }
+.st-start::after { content: "→"; color: var(--sabi); }
+.st-start:hover, .st-start:focus-visible { background: #F0F1F3; }
+.st-start:active { background: #8791A0; color: #fff; }
+@media (max-width: 759px) {
+  .st-bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .st-start { grid-column: 1 / -1; grid-row: 2; margin-top: 8px; width: 100%; height: 42px; font-size: 14px; }
+}
+/* ボタンが入った分、章の名前が詰まらないように：STORY の小見出しは省く（スマホは前から省いている） */
+.st-sub { display: none; }
+@media (min-width: 760px) and (max-width: 1099px) { .st-idx-t { display: none; } }
+/* STORY の短冊：文の切れ目（句読点・文節）で行を変える。行の途中では折り返さない */
+.st-l { display: block; white-space: nowrap; }
+.st-x + .st-x { margin-right: 1em; }
+.st-v { height: auto; }
+/* 入口のあと：控えめな2つの導線（ボタンの決まり：角丸4px・グレーの枠・ごく薄いベタ・押したとき #8791A0、矢印は錆） */
+.fv-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 22px 0 0; }
+.fv-btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-width: 240px; height: 46px; padding: 0 20px; border: 1px solid #a9adb3; border-radius: 4px; background: #FDFDFD; color: var(--ink); text-decoration: none; font: 500 14px/1 var(--head); letter-spacing: 0.08em; }
+.fv-btn::after { content: "→"; color: var(--sabi); }
+.fv-btn:hover, .fv-btn:focus-visible { background: #F0F1F3; }
+.fv-btn:active { background: #8791A0; color: #fff; }
+@media (max-width: 759px) { .fv-cta { flex-direction: column; align-items: stretch; width: 100%; gap: 10px; } .fv-btn { min-width: 0; } }
+/* スマホの STORY：短冊が顔にかからないよう、例外として短冊の文字を小さく・詰める（文言は変えない）。写真は顔を短冊の反対側へ寄せる */
+@media (max-width: 759px) {
+  .st-plate { gap: 10px; padding: 14px 14px 12px; }
+  .st-v { font-size: 12px; }
+  .st-t { margin-left: 10px; font-size: 18px; letter-spacing: 0.12em; }
+  .st-x { font-size: 12px; line-height: 1.8; letter-spacing: 0.06em; }
+  .st-x + .st-x { margin-right: .6em; }
+  .st-no, .st-more { font-size: 11.5px; }
+}
+
+/* ===== 動きのサンプル（fx） ===== */
+/* 2. ページをまたいで写真がつながる */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 1s; animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+/* まわりは先に白く消え、写真だけが動いて見えるように。新しいページは写真が着いてから現れる */
+::view-transition-old(root) { animation: fxOut .35s ease both; }
+::view-transition-new(root) { animation: fxIn .5s ease .6s both; }
+@keyframes fxOut { to { opacity: 0; } }
+@keyframes fxIn { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. 入口が引かれて始まる（最初の1回） */
+  html.fx-intro .cx::before { transform-origin: top; animation: fxLineV 1s cubic-bezier(.65, 0, .35, 1) .15s both; }
+  html.fx-intro .cx::after { transform-origin: left; animation: fxLineH 1.1s cubic-bezier(.65, 0, .35, 1) .4s both; }
+  html.fx-intro .cx-pic { animation: fxRise 1.2s cubic-bezier(.22, 1, .36, 1) .55s both; }
+  html.fx-intro .cx-vt:not(.fx-split) { opacity: 0; }
+  html.fx-intro .cx-vt .fx-ch { display: inline-block; animation: fxInk .7s ease both; animation-delay: calc(1.1s + var(--i) * .09s); }
+  html.fx-intro .cx-c1 .cx-l { animation: fxRise 1s cubic-bezier(.22, 1, .36, 1) both; animation-delay: 1.5s; }
+  html.fx-intro .cx-c1 .cx-l + .cx-l { animation-delay: 1.75s; }
+  /* 3. ギャラリーの写真が障子のように開く */
+  html.fx-js .prod-img { overflow: hidden; }
+  html.fx-js .prod-img img { clip-path: inset(0 50% 0 50%); transition: clip-path 1.3s cubic-bezier(.65, 0, .35, 1); }
+  html.fx-js .prod-img.is-open img { clip-path: inset(0 0 0 0); }
+  /* 4. 見出しの錆の線がのびる */
+  html.fx-js .sec-head::after { transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.65, 0, .35, 1) .25s; }
+  html.fx-js .sec-head.is-open::after { transform: none; }
+}
+@keyframes fxLineV { from { transform: scaleY(0); } }
+@keyframes fxLineH { from { transform: scaleX(0); } }
+@keyframes fxRise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes fxInk { from { opacity: 0; filter: blur(4px); } }
+/* 5. 季節の気配 */
+.fx-air { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+/* 6. STORY の切り替えを墨のにじみで */
+@property --bleed { syntax: '<percentage>'; inherits: false; initial-value: 160%; }
+.st-slide.fx-inking { -webkit-mask-image: radial-gradient(circle at var(--ix, 50%) var(--iy, 50%), #000 calc(var(--bleed) - 14%), transparent var(--bleed)); mask-image: radial-gradient(circle at var(--ix, 50%) var(--iy, 50%), #000 calc(var(--bleed) - 14%), transparent var(--bleed)); }
+/* PC でも、ギャラリーの写真を押すと紹介ページの「商品のご紹介」へ（文字は選べるまま、写真だけを押せるように） */
+@media (min-width: 760px) { .prod:not(.prod--tan) .prod-img { cursor: pointer; } }
+
+/* スマホのギャラリー：PC と同じ「写真と文字を左右交互」を縮めた形。文字は其のN としつらえの名前だけ（2026-12） */
+@media (max-width: 759px) {
+  .prods { display: grid; gap: 30px; border-top: 0; }
+  .prods .prod:not(.prod--tan) { position: relative; display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); column-gap: 16px; align-items: center; padding: 0; border: 0; }
+  .prods .prod--rev:not(.prod--tan) { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+  .prods .prod:not(.prod--tan)::after { content: none; }
+  .prods .prod:not(.prod--tan) .prod-img { order: 1; width: auto; margin: 0; aspect-ratio: auto; }
+  .prods .prod--rev:not(.prod--tan) .prod-img { order: 2; }
+  .prods .prod--rev:not(.prod--tan) .prod-body { order: 1; }
+  .prods .prod:not(.prod--tan) .prod-img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .prods .prod:not(.prod--tan) .prod-body { display: block; padding: 0; text-align: left; }
+  .prods .prod:not(.prod--tan) .prod-no { margin: 0; font-size: 12.5px; letter-spacing: 0.14em; }
+  .prods .prod:not(.prod--tan) .prod-title { margin: 6px 0 0; font: 700 15.5px/1.6 var(--head); letter-spacing: 0.05em; }
+  .prods .prod:not(.prod--tan) .prod-title .nw { display: block; }
+  .prods .prod:not(.prod--tan) .prod-title::after { content: "→"; display: block; margin-top: 8px; font: 400 14px/1 var(--head); color: var(--sabi); }
+  .prods .prod:not(.prod--tan) :is(.prod-sub, .prod-text, .prod-set, .tile-price, .btn) { display: none; }
+}
+@media (max-width: 759px) {
+  .prods .prod:not(.prod--tan) .prod-img { order: 1; }
+  .prods .prod:not(.prod--tan) .prod-body { order: 2; }
+  .prods .prod--rev:not(.prod--tan) .prod-img { order: 2; }
+  .prods .prod--rev:not(.prod--tan) .prod-body { order: 1; }
+  .prods .prod:not(.prod--tan) .prod-img picture { display: block; }
+}
+@media (max-width: 759px) {
+  /* 価格だけは残す（名前の下、→ の上） */
+  .prods .prod:not(.prod--tan) .prod-body { display: flex; flex-direction: column; }
+  .prods .prod:not(.prod--tan) .prod-title::after { content: none; }
+  .prods .prod:not(.prod--tan) .tile-price { display: block; order: 3; margin: 6px 0 0; font-size: 13.5px; font-weight: 500; text-align: left; }
+  .prods .prod:not(.prod--tan) .prod-body::after { content: "→"; order: 4; display: block; margin-top: 8px; font: 400 14px/1 var(--head); color: var(--sabi); }
+  .prods .prod:not(.prod--tan) .prod-no { order: 1; } .prods .prod:not(.prod--tan) .prod-title { order: 2; }
+}
+@media (max-width: 759px) { .prods .prod:not(.prod--tan) .tile-price { align-self: flex-start; padding: 0; margin-left: 0; text-indent: 0; justify-content: flex-start; width: auto; } }
+/* 入口の動き：縦の文字を外し、十字を「切る」線の動きを主役に（縦に引き下ろす → 横に払う → 写真が浮かぶ → キャッチ） */
+@media (prefers-reduced-motion: no-preference) {
+  html.fx-intro .cx::before { animation: fxLineV 1.1s cubic-bezier(.7, 0, .25, 1) .2s both; }
+  html.fx-intro .cx::after { animation: fxLineH 1.1s cubic-bezier(.7, 0, .25, 1) .95s both; }
+  html.fx-intro .cx-pic { animation: fxRise 1.2s cubic-bezier(.22, 1, .36, 1) 1.7s both; }
+  html.fx-intro .cx-c1 .cx-l { animation-delay: 2.2s; }
+  html.fx-intro .cx-c1 .cx-l + .cx-l { animation-delay: 2.45s; }
+}
+/* 入口の動き：縦は呉須、横は錆で引き、引き終わったら今の薄い線に戻す */
+@media (prefers-reduced-motion: no-preference) {
+  html.fx-intro .cx::before { animation: fxLineV 1.1s cubic-bezier(.7, 0, .25, 1) .2s both, fxGosu 1.4s ease 2.4s both; }
+  html.fx-intro .cx::after { animation: fxLineH 1.1s cubic-bezier(.7, 0, .25, 1) .95s both, fxSabi 1.4s ease 2.4s both; }
+}
+@keyframes fxGosu { from { background-color: #1B3159; } to { background-color: var(--cx-line); } }
+@keyframes fxSabi { from { background-color: #8A5536; } to { background-color: var(--cx-line); } }
+/* 季節の気配（雪・花びら）は写真の下（後ろ）に。写真にはかからず、まわりの白い地にだけ見える */
+.fx-air { z-index: 0; }
+.cx-pic { position: relative; z-index: 1; }
+.cx-c, .cx-v { position: relative; z-index: 1; }
+
+/* GALLERY の上下の［価格から比べる］ */
+.gal-price { margin: clamp(20px, 4vw, 32px) 0 clamp(28px, 5vw, 40px); text-align: center; }
+.gal-price--end { margin: clamp(28px, 6vw, 44px) 0 0; }
